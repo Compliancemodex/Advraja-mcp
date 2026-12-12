@@ -1,0 +1,11 @@
+{
+  "name": "advraja",
+  "description": "Advraja Amazon Ads skills and MCP for Claude",
+  "version": "1.1.0",
+  "author": {
+    "name": "Advraja"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://advraja.com/privacy.html"
+}

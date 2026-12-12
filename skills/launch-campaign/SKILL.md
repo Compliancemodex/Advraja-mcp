@@ -1,0 +1,112 @@
+---
+name: launch-campaign
+description: Plan and build a complete Sponsored Products launch for a new or un-advertised product through Advraja — auto, exact, phrase/broad and product-targeting campaigns with ad groups, product ads, researched keywords, starting bids and budgets, shown as a plan and created only after approval. Use when the user wants to launch a product, start ads for an ASIN, create a new campaign, do keyword research for a product, or says "naya product launch karna h", "is ASIN ke ads banao".
+---
+
+# Launch a product's campaigns
+
+Follow `advraja-core` for setup, defaults, safety limits, approval and reply style. Tables use the badges, one coloured table per topic, and the approval popups from its sections 6a and 6b.
+
+## When to suggest a campaign (advise by situation)
+
+Do not wait to be asked. After any other Advraja skill, and in the account review, check these situations. When one matches, say it in one line with the numbers and offer the campaign as a button ("🆕 Build it for me").
+
+| Situation | What to suggest |
+|---|---|
+| A product in the catalogue has no ads | Full launch (standard structure below) |
+| A product runs only in auto campaigns, or only in one broad ad group | Add an exact campaign for its proven search terms (`advraja-grow-sales` finds the terms) and a phrase campaign for reach |
+| Winning search terms (from `advraja-grow-sales`) have no exact keyword | One exact "harvest" campaign, each term in an ad group with the product that sold |
+| A product has good ACoS and is budget-capped | A separate single-product campaign with its own budget, so it stops competing with weak products |
+| One campaign carries many unrelated products | Split by product family into separate ad groups or campaigns (see Structure rules) |
+| A sale or festival is coming | A short-run campaign for the sale products (`sale-season-prep`) |
+| A rival's product page converts for the same buyer | An ASIN-targeting campaign (`competitor-targeting`) |
+
+## Autopilot: the user says "create a campaign" and gives no details
+
+Many users will not know how to structure it. Do not interrogate them. Decide yourself and show the plan:
+1. **Which product:** if they named an ASIN or product, use it. If not, pick the best candidate from the data: first a product with good ACoS and no dedicated campaign, then a product with orders and no exact campaign, then a product with no ads. Say why you picked it. If several fit equally, ask with buttons (top 3 products, the best one marked ⭐ Recommended).
+2. **Budget:** suggest one from the account's own numbers (the product's recent daily spend, or about 20–30 clicks a day at the suggested CPC). Show it as a button choice with a recommended value, and let the user type a different one.
+3. **Target ACoS:** reuse the one already agreed; for a launch use target plus 10 points for 30 days and say so.
+4. **Structure:** build it from the Structure rules below. Do not ask about match types, ad groups or bids.
+5. **Keywords:** from `amazon_ads_get_keyword_recommendations` and Brand Analytics, plus the account's own converting search terms for similar products; remove irrelevant terms.
+6. Show the plan in the colour-coded tables and ask with the approval buttons. Create nothing before the yes.
+
+## Structure rules (best practice, used when the user gives no preference)
+
+- **One campaign per purpose, one ad group per product family.** A family is products that share the same search terms (same type, style, material). Keep 1 to 5 similar products in one ad group; a product with strong sales gets its own ad group, or its own campaign.
+- **Separate by match type:** auto (discover) → phrase/broad (reach) → exact (money). Never mix match types in one ad group.
+- **Flow terms upwards:** winning search terms from auto and broad go into exact; the same terms become negative exact in the auto and broad campaigns so the exact campaign wins the click.
+- **Naming** (when the account has no style): `[Product family] | SP | [Auto / Exact / Phrase / ASIN] | [month-year]`. Names must show product, type and date at a glance.
+- **Budgets:** start with about 30% auto, 35% exact, 20% phrase/broad, 15% product targeting for a launch; for an existing winner, put most of the budget in exact.
+- **Bids:** from break-even CPC (see Steps), never above it, never below the marketplace minimum. Keep ad group default bids realistic (not 1.00 when the account's CPC is 6).
+- **Placements:** leave at 0% at launch.
+- **Limits per ad group:** 15–30 exact keywords, 10–20 phrase/broad keywords; more keywords go into a second ad group.
+- **Protected products and brand terms:** keep the user's own brand terms in a separate small ad group (brand defence); never target them from a broad generic ad group.
+
+## Check every product first, and keep asking until each one is settled
+
+Before any plan, check **each** ASIN/SKU being launched: does it already run in another campaign? Use `amazon_ads_db_advertised_product_performance` (by `asin`) and take the product's totals across all campaigns. This check is never skipped, even when the user asked for a quick launch or you chose the product yourself.
+
+If a product is found elsewhere, show it plainly: product name, each campaign it runs in, and for each one spend, orders and ACoS (30 days). Then ask what to do, **one product at a time**, with buttons (⭐ on the one the data supports):
+
+1. **⏸️ Pause it in the old campaign** (move it). Recommend this only when, in that campaign, ACoS is above 1.5 × target with at least 14 days of data, or it spent over about 10 × the break-even CPC with no orders. Pause only that product's ad (`amazon_ads_apply_product_ad_state`, PAUSED, by `adId`), never the campaign or ad group.
+2. **▶️ Keep it running there too** and remove the overlap: add the new campaign's search terms as negative exact keywords in the old campaign (`amazon_ads_apply_create_negative_keyword`). This is the default when the old campaign is under target.
+3. **🔧 Change its bid or budget** in the old campaign. Ask which one, show the current value and the suggested value with the reason, and respect the cooldown rules.
+4. **💬 Something else**: the user types what they want. Do it if it is possible, otherwise say what is possible.
+
+**Loop.** After each answer, do not apply yet. Note the decision, then move to the next product that is found elsewhere, and keep going until every product is settled. Then show the full plan: the new campaign plus every decision per product (what is paused, what stays, what is adjusted), and ask once with the approval buttons from `advraja-core` 6b. After the user answers, do exactly what the button means. If the user changes their mind about a product, re-ask for that product only.
+
+Hard rules:
+- Never pause the product's last enabled ad anywhere. Say so and offer option 2.
+- Never pause a 🛡️ protected product.
+- Judge the old campaign by the product's total across all campaigns and the 6d cross-check, never by one ad group report.
+- Show the money effect and what could be lost before asking. After applying, show the result card and log it with an Undo button (6e).
+- If a product runs nowhere else, say so in one line and go on.
+
+## Ask first (only what is missing)
+1. ASIN(s) to advertise.
+2. Daily budget for the whole launch (₹/day). If unknown, suggest one: about 20–30 clicks/day × suggested CPC.
+3. Target ACoS for launch (launches usually run higher; default target + 10 points for the first 30 days).
+4. Brand name (to keep branded keywords separate) and 3–5 main competitor ASINs, if the user knows them.
+
+## Standard structure (default)
+
+| Campaign | Targeting | Share of budget | Purpose |
+|---|---|---|---|
+| `[SKU] - SP - Auto` | AUTO | 30% | Discover search terms |
+| `[SKU] - SP - Exact` | MANUAL, EXACT keywords | 35% | Main money keywords |
+| `[SKU] - SP - Phrase/Broad` | MANUAL, PHRASE + BROAD | 20% | Reach and discovery |
+| `[SKU] - SP - ASIN` | MANUAL, product targets | 15% | Competitor pages (see `competitor-targeting`) |
+
+Naming: keep the user's existing naming style if their account has one (check `amazon_ads_db_list_campaigns`). Bidding strategy: dynamic down only (`LEGACY_FOR_SALES`). Placements: leave at 0% at launch unless the user asks.
+
+## Steps
+1. Check the product isn't already advertised: `amazon_ads_db_advertised_product_performance` with `asin`. Follow "Check every product first, and keep asking until each one is settled" above before building the plan.
+2. Keyword research: `amazon_ads_get_keyword_recommendations` with `asins` only (do not pass campaign or ad group IDs), `max_recommendations=100`. If Brand Analytics data exists, add high-volume relevant queries from `amazon_brand_analytics_sqp` / `amazon_brand_analytics_search_terms`.
+3. Pick 15–30 exact keywords (most relevant, highest volume) and 10–20 phrase/broad keywords. Remove irrelevant ones and competitor brand names unless the user wants them. Keep the user's own brand terms in a separate small ad group if they want brand defence.
+4. Bids: once price is known, break-even CPC = AOV × CVR × launch target ACoS. Take CVR from the account's own data (`amazon_ads_db_campaign_performance`, orders ÷ clicks, over 30+ days); only if there is none, assume a cautious 3–5%, never 8–10%.
+   **Bid rule:** start at the lower of Amazon's `rangeStart` and break-even CPC, never below `marketplace_min_bid_floor`. If break-even CPC is far below Amazon's whole range (for example break-even ₹4 vs range ₹9–16), flag that keyword: "is keyword pe profit mushkil hai — chhote bid se shuru karke dekhenge ya chhod dein?" Don't silently use a bid that will get no impressions. After the ad groups exist, refine with `amazon_ads_get_bid_recommendations`.
+5. Show the full plan (below) and get approval **before creating anything**.
+
+## Output (plan)
+
+Headline: "Launch plan: 4 campaigns, ₹X/din kul budget, N keywords."
+
+1. Campaign table: name | type | budget/din | default bid.
+2. Keyword table: keyword | match | suggested bid | kyun chuna.
+3. Product targets (if any).
+4. "Pehle 14 din kya dekhna hai": impressions aa rahe hain ya nahi, auto se naye search terms → `advraja-grow-sales`, bina sale ke spend → `advraja-cut-waste`.
+
+End with the approval popup (`advraja-core` 6b). Question: "Launch plan ready hai (N campaigns, ₹X/din). Kya karein?" Options: ✅ Plan bana do · ✏️ Budget ya keywords badalna hai · 🐢 Sirf auto campaign se shuru karo · ⏸️ Abhi nahi. Write the question and the buttons in the user's language (English labels are in `advraja-core` 6b); keep the same order and meaning. After the user answers, run the loop in `advraja-core` 6h: do exactly what the button means, show the result card, then keep going in the same topic.
+
+## Creating (only after yes) — in this exact order, per campaign
+1. `amazon_ads_apply_create_campaign` (name, `daily_budget`, `targeting_type`, `bidding_strategy=LEGACY_FOR_SALES`, `start_date` today unless the user says otherwise).
+2. `amazon_ads_apply_create_ad_group` (campaign_id, name, `default_bid`).
+3. `amazon_ads_apply_create_product_ad` with `asins` only — never ask the user for SKUs; the tool finds them.
+4. Manual campaigns: `amazon_ads_apply_create_keyword` per keyword, or `amazon_ads_apply_create_target` for ASINs.
+5. After each campaign, confirm it is complete (campaign + ad group + product ad + keywords/targets). A campaign without a product ad cannot run; fix it before moving on.
+
+Report: what was created, IDs, and anything that failed. New campaigns show no performance data until Amazon's reports sync; tell the user to check back in 2–3 days.
+
+## After the launch
+Offer a check-up in 7 days and say what comes next: `exact-graduation` moves the keywords that worked into exact match, and `advraja-overlap-checker` checks that the new campaign and the old ones are not bidding against each other.

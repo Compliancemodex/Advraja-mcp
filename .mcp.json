@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "advraja": {
+      "type": "http",
+      "url": "https://app.advraja.com/mcp"
+    }
+  }
+}
