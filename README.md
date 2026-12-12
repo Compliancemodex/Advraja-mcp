@@ -1,17 +1,15 @@
 # Advraja for Claude
 
-Advraja connects Claude to your Amazon Ads account and adds 27 ready-made skills for Sponsored Products: audits, wasted-spend cleanup, bid fixes, search-term harvesting, budget and placement checks, launch help, anomaly alerts and weekly reviews.
+Advraja gives Claude 27 ready-made skills for Amazon Sponsored Products ads: audits, wasted-spend cleanup, bid fixes, search-term harvesting, budget and placement checks, campaign launch help, anomaly alerts and weekly reviews.
 
 ## What you get
 
-- **Connector:** the Advraja MCP server (`https://app.advraja.com/mcp`) reads your campaign reports and can apply changes to the active Amazon Ads profile.
-- **Skills:** step-by-step workflows such as `full-audit`, `advraja-fix-bids`, `advraja-cut-waste`, `exact-graduation`, `lock-calendar` and `anomaly-alert`. Start with `getting-started`.
+- Skills: step-by-step workflows such as full-audit, advraja-fix-bids, advraja-cut-waste, exact-graduation, lock-calendar and anomaly-alert. Begin with getting-started.
+- Connector: the Advraja connector, which lets Claude read your campaign reports and apply approved changes to the Amazon Ads profile you have linked.
 
-## Setup
+## How to use it
 
-1. Install this plugin in Claude.
-2. When asked, sign in to Advraja and link your Amazon Ads profile.
-3. Ask Claude, for example: "Audit my campaigns" or "Which bids should I fix?"
+Link your Amazon Ads profile in Advraja when asked, then ask Claude in plain words, for example "Audit my campaigns" or "Which bids should I fix?"
 
 ## Safety
 
