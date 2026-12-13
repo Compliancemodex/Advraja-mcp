@@ -128,16 +128,16 @@ Headline: "Launch plan: 4 campaigns, ₹X/din kul budget, N keywords."
 3. Product targets (if any).
 4. "Pehle 14 din kya dekhna hai": impressions aa rahe hain ya nahi, auto se naye search terms → `advraja-grow-sales`, bina sale ke spend → `advraja-cut-waste`.
 
-End with the approval popup (`advraja-core` 6b). Question: "Launch plan ready hai (N campaigns, ₹X/din). Kya karein?" Options: ✅ Plan bana do · ✏️ Budget ya keywords badalna hai · 🐢 Sirf auto campaign se shuru karo · ⏸️ Abhi nahi. Write the question and the buttons in the user's language (English labels are in `advraja-core` 6b); keep the same order and meaning. After the user answers, run the loop in `advraja-core` 6h: do exactly what the button means, show the result card, then keep going in the same topic.
+End with the approval popup (`advraja-core` 6b). Question: "Launch plan ready hai (N campaigns, ₹X/din). Kya karein?" Options: ✅ Abhi bana do (exactly this plan) · ✏️ Budget ya keywords badalna hai · 🐢 Sirf auto campaign se shuru karo · ⏸️ Abhi nahi. **Show first, then ask, then act.** The full plan (campaigns, ad groups, products, every keyword with its bid, budget, what stays running elsewhere) is sent as its own message before the popup, and nothing is created until a button says to create. The create button never says "plan" (the user must not think it only builds a plan); it says "create now". Write the question and the buttons in the user's language (English labels are in `advraja-core` 6b); keep the same order and meaning. After the user answers, run the loop in `advraja-core` 6h: do exactly what the button means, show the result card, then keep going in the same topic.
 
-## Creating (only after yes) — in this exact order, per campaign
+## Creating (only after the user pressed the create button on the plan just shown) — in this exact order, per campaign
 1. `amazon_ads_apply_create_campaign` (name, `daily_budget`, `targeting_type`, `bidding_strategy=LEGACY_FOR_SALES`, `start_date` today unless the user says otherwise).
 2. `amazon_ads_apply_create_ad_group` (campaign_id, name, `default_bid`).
 3. `amazon_ads_apply_create_product_ad` with `asins` only — never ask the user for SKUs; the tool finds them.
 4. Manual campaigns: `amazon_ads_apply_create_keyword` per keyword, or `amazon_ads_apply_create_target` for ASINs.
 5. After each campaign, confirm it is complete (campaign + ad group + product ad + keywords/targets). A campaign without a product ad cannot run; fix it before moving on.
 
-Report: what was created, IDs, and anything that failed. New campaigns show no performance data until Amazon's reports sync; tell the user to check back in 2–3 days.
+Report with the summary card from `advraja-core` 6h step 4 ("Kya kiya gaya"): every campaign, ad group, product ad and keyword with its ID, bid and budget, what failed and what was retried. Then write the change log yourself (6e), with no question about it. Report: what was created, IDs, and anything that failed. New campaigns show no performance data until Amazon's reports sync; tell the user to check back in 2–3 days.
 
 ## After the launch
 Offer a check-up in 7 days and say what comes next: `exact-graduation` moves the keywords that worked into exact match, and `advraja-overlap-checker` checks that the new campaign and the old ones are not bidding against each other.

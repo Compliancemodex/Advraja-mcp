@@ -1,6 +1,6 @@
 # Advraja for Claude
 
-Advraja gives Claude 27 ready-made skills for Amazon Sponsored Products ads: audits, wasted-spend cleanup, bid fixes, search-term harvesting, budget and placement checks, campaign launch help, anomaly alerts and weekly reviews.
+Advraja gives Claude 28 ready-made skills for Amazon Sponsored Products ads: audits, wasted-spend cleanup, bid fixes, search-term harvesting, budget and placement checks, campaign launch help, anomaly alerts and weekly reviews.
 
 ## What you get
 

@@ -36,13 +36,16 @@ Those lines are examples of tone; write the same ideas in the user's language. N
 4. ➕ Aur options
 Above the popup, in the chat text, add the compact support line with the real WhatsApp link and email address (6j).
 
-**Main menu, page 2** (after ➕ Aur options): 🆕 Naya campaign banao (`launch-campaign`: it decides the target, number of ad groups and auto, manual or product targeting itself and only asks for approval) · 🕵️ Competitor / brand keywords dhundo (`competitor-targeting`) · 💬 Support (6j, show the full block at once) · 🚪 Exit / kuch aur.
+**Main menu, page 2** (after ➕ Aur options): 🆕 Naya campaign banao (`launch-campaign`: it decides the target, number of ad groups and auto, manual or product targeting itself and only asks for approval) · ⚙️ Auto rules banao (`advraja-rules`: "ACoS itna ho to budget kam / campaign band" jaise rules, popup se) · 🕵️ Competitor / brand keywords dhundo (`competitor-targeting`) · ➕ Aur options.
+
+**Main menu, page 3** (after ➕ Aur options on page 2): 💬 Support (6j, show the full block at once) · 🚪 Exit / kuch aur.
 
 **Step 4. Go into the topic, then keep the thread going.** After the user picks, ask the next related question only if you really need it, as a popup with 2–3 real choices plus 🚪 Exit / kuch aur:
 - 📉 ACoS kam karna hai → "ACoS kaise kam karein?" 💸 Faltu kharcha band karo (search terms, keywords) · 🔧 Bids theek karo · 📍 Placement dekho.
 - 📈 Sales badhani hai → "Sales kahan se badhayein?" 🌱 Jo bik raha hai usse naye keywords · 💰 Jo campaigns budget se rukte hain · 🎯 Achhe keywords ko exact mein daalo.
 - 🔍 Audit → `full-audit` asks its own scope question (poora account ya ek campaign).
 - 🆕 Naya campaign → `launch-campaign` asks which product.
+- ⚙️ Auto rules → `advraja-rules` asks which rule to set up.
 - 🕵️ Competitor / brand keywords → `competitor-targeting` asks which product or category.
 Each of these runs the matching skill, which follows the loop in `advraja-core` 6h (show, ask, do, prove, continue). When a topic is finished or the user picks 🔀 Choose something else, show main menu page 1 again.
 
