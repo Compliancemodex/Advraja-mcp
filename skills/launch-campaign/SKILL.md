@@ -22,6 +22,10 @@ Do not wait to be asked. After any other Advraja skill, and in the account revie
 | A sale or festival is coming | A short-run campaign for the sale products (`sale-season-prep`) |
 | A rival's product page converts for the same buyer | An ASIN-targeting campaign (`competitor-targeting`) |
 
+## When not to launch yet
+
+If every product already runs, the campaigns that run it are under 14 days old and no product has 5 orders, say so plainly and make **⏳ Wait 7 days for more data** the ⭐ recommended first button, with the reason in numbers. The other buttons: the best candidate product and ✏️ own choice. The user can still launch now; show the thin-data note in the plan.
+
 ## Autopilot: the user says "create a campaign" and gives no details
 
 Many users will not know how to structure it. Do not interrogate them. Decide yourself and show the plan:
@@ -29,8 +33,9 @@ Many users will not know how to structure it. Do not interrogate them. Decide yo
 2. **Budget:** suggest one from the account's own numbers (the product's recent daily spend, or about 20–30 clicks a day at the suggested CPC). Show it as a button choice with a recommended value, and let the user type a different one.
 3. **Target ACoS:** reuse the one already agreed; for a launch use target plus 10 points for 30 days and say so.
 4. **Structure:** build it from the Structure rules below. Do not ask about match types, ad groups or bids.
-5. **Keywords:** from `amazon_ads_get_keyword_recommendations` and Brand Analytics, plus the account's own converting search terms for similar products; remove irrelevant terms.
-6. Show the plan in the colour-coded tables and ask with the approval buttons. Create nothing before the yes.
+5. **What the product is (before any keyword):** the tools give only ASIN and SKU, never the title, category or price. Read the SKU name and the user's words, say your reading in one line ("Main ise [type] maan raha hoon"), and when the type is not obvious from them, ask first with a popup of 2–3 guesses from the SKU name plus ✏️ own words. Never research or pick keywords for a product whose type you guessed silently. The plan repeats the assumed type so the user can correct it.
+6. **Keywords:** from `amazon_ads_get_keyword_recommendations` and Brand Analytics, plus the account's own converting search terms for similar products; remove irrelevant terms.
+7. Show the plan in the colour-coded tables and ask with the approval buttons. Create nothing before the yes.
 
 ### What the Autopilot decides on its own
 
@@ -113,15 +118,16 @@ Naming: keep the user's existing naming style if their account has one (check `a
 
 ## Steps
 1. Check the product isn't already advertised: `amazon_ads_db_advertised_product_performance` with `asin`. Follow "Check every product first, and keep asking until each one is settled" above before building the plan.
-2. Keyword research: `amazon_ads_get_keyword_recommendations` with `asins` only (do not pass campaign or ad group IDs), `max_recommendations=100`. If Brand Analytics data exists, add high-volume relevant queries from `amazon_brand_analytics_sqp` / `amazon_brand_analytics_search_terms`.
+2. Keyword research: `amazon_ads_get_keyword_recommendations` with `asins` only, given as ONE text value (several ASINs separated by commas); a list value is rejected by Amazon as "invalid ASIN" (do not pass campaign or ad group IDs), `max_recommendations=100`. If Brand Analytics data exists, add high-volume relevant queries from `amazon_brand_analytics_sqp` / `amazon_brand_analytics_search_terms`.
 3. Pick 15–30 exact keywords (most relevant, highest volume) and 10–20 phrase/broad keywords. Remove irrelevant ones and competitor brand names unless the user wants them. Keep the user's own brand terms in a separate small ad group if they want brand defence.
-4. Bids: once price is known, break-even CPC = AOV × CVR × launch target ACoS. Take CVR from the account's own data (`amazon_ads_db_campaign_performance`, orders ÷ clicks, over 30+ days); only if there is none, assume a cautious 3–5%, never 8–10%.
+4. Bids (say in the plan when they are estimates): once price is known, break-even CPC = AOV × CVR × launch target ACoS. Take CVR from the account's own data (`amazon_ads_db_campaign_performance`, orders ÷ clicks, over 30+ days); only if there is none, assume a cautious 3–5%, never 8–10%.
+   **Thin data.** When the account has fewer than 5 orders in 30 days, or the product has fewer than 5 orders, CVR and order value come from one or two orders or from a cautious 3% guess. Then write in the plan: "Bid andaaze par hai ([how it was worked out]), 20 din ke asli data se theek karenge", never start above Amazon's `rangeStart`, and set the first check-up at 20 days, not 7.
    **Bid rule:** start at the lower of Amazon's `rangeStart` and break-even CPC, never below `marketplace_min_bid_floor`. If break-even CPC is far below Amazon's whole range (for example break-even ₹4 vs range ₹9–16), flag that keyword: "is keyword pe profit mushkil hai — chhote bid se shuru karke dekhenge ya chhod dein?" Don't silently use a bid that will get no impressions. After the ad groups exist, refine with `amazon_ads_get_bid_recommendations`.
 5. Show the full plan (below) and get approval **before creating anything**.
 
 ## Output (plan)
 
-Headline: "Launch plan: 4 campaigns, ₹X/din kul budget, N keywords."
+Headline: "Launch plan: 4 campaigns, ₹X/din kul budget, N keywords." Add one line with the account effect: "Account ka kul daily budget ₹A → ₹B/din" (sum of enabled campaigns' budgets before and after, from `amazon_ads_db_list_campaigns`).
 
 1. Campaign table: name | type | budget/din | default bid.
 2. Keyword table: keyword | match | suggested bid | kyun chuna.
