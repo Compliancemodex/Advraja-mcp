@@ -83,6 +83,8 @@ If a product is found elsewhere, show it plainly: product name, each campaign it
 3. **🔧 Change its bid or budget** in the old campaign. Ask which one, show the current value and the suggested value with the reason, and respect the cooldown rules.
 4. **💬 Something else**: the user types what they want. Do it if it is possible, otherwise say what is possible.
 
+**Many products at once (bulk).** When 4 or more products are found elsewhere, do not run one popup per product. Group them by what the data says (for example: no orders anywhere in the account / sells elsewhere but not there / under target there), show each group as a short list with its money, and ask once per group with the same four buttons. The user can still pick "per product" to go one by one. Say in one line which products fell into which group and why.
+
 **Loop.** After each answer, do not apply yet. Note the decision, then move to the next product that is found elsewhere, and keep going until every product is settled. Then show the full plan: the new campaign plus every decision per product (what is paused, what stays, what is adjusted), and ask once with the approval buttons from `advraja-core` 6b. After the user answers, do exactly what the button means. If the user changes their mind about a product, re-ask for that product only.
 
 Hard rules:
