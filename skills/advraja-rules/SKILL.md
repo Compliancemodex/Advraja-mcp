@@ -11,7 +11,7 @@ Follow `advraja-core` for setup, defaults, safety limits, approval and reply sty
 
 One sentence in the shape **when [measure] [is above / below] [number] for [days], then [action]**, on named campaigns. The user builds it from buttons, the way a task is created in Claude, not by typing a formula.
 
-## Build a rule with popups (one popup at a time, each with a ⭐ Recommended option and a reason from the account's own numbers)
+## Build a rule on one screen when the app can draw one (`advraja-core` 6l); otherwise with popups (one popup at a time, each with a ⭐ Recommended option and a reason from the account's own numbers)
 
 1. **Which measure?** ⭐ ACoS (ad cost as a share of ad sales; show ROAS in the description) · Spend with no orders · Budget used up early in the day · Orders per day.
 2. **What number?** Built from the account: the target ACoS already agreed, a higher and a lower one, and ✏️ own number. Never ask ACoS and ROAS both.
