@@ -109,7 +109,9 @@ Tools whose names contain `apply_` change the live Amazon account and spend real
 
 Chat tables cannot have real colours, so colour comes from emoji badges. They show up the same in Claude, ChatGPT and Gemini.
 
-**Cards first.** Lists of items the user will act on (keywords, search terms, campaigns, products, ASIN targets) are shown as cards (see 6k), not as a table. Use a table only for a compact summary, totals, or a comparison of periods, with at most 5 columns. The badge, number and colour rules below apply to both.
+**Cards first, in every skill.** Where an older skill says "table" for a list of items the user will act on, read it as "cards" (6k); the columns it names become the lines of each card. A real table stays only for totals, a before and after summary, or a short comparison.
+
+**Cards first (detail).** Lists of items the user will act on (keywords, search terms, campaigns, products, ASIN targets) are shown as cards (see 6k), not as a table. Use a table only for a compact summary, totals, or a comparison of periods, with at most 5 columns. The badge, number and colour rules below apply to both.
 
 **Layout**
 - Max 8 columns. If a skill's table has more, drop the least useful ones (usually clicks or impressions) and put that detail in the maths line.

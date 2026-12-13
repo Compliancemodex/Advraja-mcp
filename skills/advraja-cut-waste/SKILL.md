@@ -24,7 +24,8 @@ Average order value: use the account's own (sales ÷ orders over the window). If
 ## Steps
 
 1. **Wasted search terms:** `amazon_ads_db_search_term_performance` with `winners_only=false`, `min_clicks=10`, `order_by=spend`, `limit=200`, the default window, and the user's `target_acos_pct`.
-2. **Check before negating each term:**
+2. **Check before negating each term (first item, before anything is shown to the user):**
+   - Is it already a negative? Check each candidate with `amazon_ads_db_list_negative_keywords` using `keyword_text_contains` and the campaign. Never read the whole list for this, because the tool cuts a list at its row limit (a campaign with many negatives can hold more than 300), and a term missing from a cut list may still exist. A term that is already a negative (any match type, ad group or campaign level) is dropped from the proposal and counted as "pehle se blocked".
    - Did the same query convert in another campaign or ad group? (Search it with `query_contains`.) If yes, do not negate it account-wide; negate only where it fails, or skip it.
    - Is it the user's **own** brand term, or a close match to the product's main keyword? Skip it and mention it as "check manually". A **competitor** brand term with 0 orders and enough clicks can be negated like any other waste; ask the user if unsure whose brand it is.
    - Before acting on an ASIN-shaped query, compare it with the user's own ASINs (from `amazon_ads_db_advertised_product_performance`). If it is an **own** ASIN (self-targeting, usually brand defence), do not negate it: list it under "Check karo" with its spend and ask.
@@ -33,19 +34,19 @@ Average order value: use the account's own (sales ÷ orders over the window). If
 3. **Loss-making keywords:** `amazon_ads_db_keyword_performance` over the window, `limit=500`. Apply the bid-down and pause rules. Bid cuts follow `advraja-fix-bids` maths and limits.
 4. **Loss-making product targets:** `amazon_ads_db_target_performance`, same rules.
 5. **Dead products** (skip anything the user marked protected; if a dead product looks like a defence ad for the user's own product, do not propose a pause, ask the plain-language question from `advraja-core` "Protected items" first): `amazon_ads_db_advertised_product_performance` over 60 days, `order_by=spend`. For each dead ASIN, propose pausing that product ad (`amazon_ads_apply_product_ad_state`), not the campaign. Ask whether the product is out of stock or discontinued, because the fix may be outside ads.
-6. **Already blocked?** `amazon_ads_db_list_negative_keywords` to avoid duplicate negatives.
+6. **Already blocked?** Done in step 2, per term, before the proposal. The number of new negatives and the saving in the headline count only terms that are not blocked yet.
 
 ## Output
 
 Headline: "Pichhle 30 din mein ₹X aise search terms par gaya jinse ek bhi sale nahi aayi. Ye changes se lagbhag ₹Y/mahina bachega."
 
-Table (most money first):
+List (most money first; cards by default, see `advraja-core` 6k, a table only for a short summary):
 
 | # | Search term | Kahan (keyword · campaign) | Spend | Orders | ACoS | Action | Bachat/mahina |
 
 Search-term rows have no ASIN, so "Kahan" shows the triggering keyword and a short campaign name. Items under cooldown show 🔒 with the unlock date. Savings for a bid cut = 30% of that row's monthly spend (andaza); for a pause or negative = its full monthly spend.
 
-Campaign → ad group, and clicks, are shown in the approval list before applying, not in this table.
+Campaign → ad group, and clicks, are shown in the approval list before applying, not in this list.
 
 Then separate short lists: "Bid kam karo" (from step 3–4), "Product ads band karo" (step 5), "Manually check karo" (brand terms, mixed results).
 
