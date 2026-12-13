@@ -27,6 +27,7 @@ Those lines are examples of tone; write the same ideas in the user's language. N
 **Step 2. Connection and account.** Run the setup from `advraja-core` section 1.
 - If the Advraja tools are not there at all, say in plain words that the Advraja connection is not switched on yet: open the app's list of connectors, find Advraja and connect it, then say "menu" again. Do nothing else.
 - If more than one account is linked, show the account popup (one option per account by name and marketplace, then Exit). If only one is linked, say which one you are using and move on.
+- After the account is settled, look for due check-ups in the change log as described in `advraja-core` ("Check-ups due"): one line only when something is due; nothing when it is not or when there is no log.
 - Target ACoS is asked later, only when a task needs it (6c). Never ask about protected items or brands up front.
 
 **Step 3. Main menu, page 1.** Popup "Aaj kya karna hai?" with exactly these options (the popup tool allows 4):
