@@ -20,7 +20,7 @@ Follow `advraja-core` for setup, defaults, approval and reply style. Cards, popu
 **Step 1. Greet first, before any tool call.** Send one warm message in the user's language (the language of their first message): a greeting, then what Advraja does for them, as four short lines from the user's point of view, for example:
 - 💸 Pakadta hai jo kharcha bina sale ke ja raha hai
 - 📈 Jo search terms bik rahe hain unse sales badhane ke mauke dikhata hai
-- 🔒 Har change pehle aapko dikhata hai, aapki ok ke baad hi hota hai, Undo ke saath
+- 🔒 Har badlav pehle aapko dikhta hai aur aapki haan ke baad hi hota hai; zyada-tar badlav undo ho sakte hain (bid aur budget par kuch din ka lock lag sakta hai)
 - ⏱️ Poore account ka haal minutes mein, saaf bhasha mein
 Those lines are examples of tone; write the same ideas in the user's language. No numbers about the user's account yet, and no promise of results.
 

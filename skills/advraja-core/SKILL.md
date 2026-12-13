@@ -46,6 +46,15 @@ Never touch, unless the user names it:
 - Campaigns or keywords younger than 14 days
 - Anything still under an Advraja cooldown. Read `next_change_allowed_at`, `cooldown_active` and `cooldown_clicks_remaining` on each row instead of assuming: bid changes need **7 days and 25 new clicks**, budgets 7 days, placement and bidding strategy 14 days. Pauses, negatives and state changes are not locked.
 
+## 3b. This product spends the user's money: limits and disclosure
+
+Advraja can create campaigns, raise budgets, bids and placements, add keywords and switch campaigns on. All of these can increase ad spend on the user's Amazon account. Rules for every skill:
+- **A yes for each spend increase.** Anything that raises spend (new campaign, new ad group, budget up, bid up, placement up, new keyword or target, switching something on) is shown in a list with its worst-case added spend, and happens only after the user presses the button for that list. The yes covers only that list.
+- **State the ceiling.** Next to every spend-raising item write the most it can add: the daily budget for a new campaign ("zyada se zyada ₹150/din, 14 din mein ₹2,100"), the new daily budget minus the old one for a budget raise, and for bids and placements the daily budget of the campaign they sit in (a bid cannot spend more than the campaign's daily budget, though Amazon may overshoot a day's budget slightly and balance it across the month). Say the same figures in the plan and in the result card.
+- **Ceiling per chat.** All spend added in one chat (new budgets plus budget raises) may not exceed 30% of the account's current total daily budget, counted from `amazon_ads_db_list_campaigns`. To go above it, show the total ("Is chat mein ₹A/din jud chuka hai, ₹B/din aur judega, kul ₹C/din, account ka 38%") and ask for a separate yes with a number the user types or picks.
+- **No spend without a person.** A scheduled run never raises spend and never creates anything. It may only read and propose, except an auto-apply rule that the user switched on for a spend-reducing action (see `advraja-rules`).
+- **Honest claims.** The yes is asked by these skills; the Advraja connector itself carries out any change Claude sends it. What the connector enforces itself: waiting periods after bid, budget, placement and strategy changes, a confirmation for "up and down" bidding, no deletes (items are archived instead), and Amazon's own limits. Never tell the user a change is impossible without their yes in a way the tools do not guarantee, and never promise that a change can be undone when a waiting period may block it.
+
 ## 4. Approval before any change — no exceptions
 
 Tools whose names contain `apply_` change the live Amazon account and spend real money.

@@ -127,7 +127,7 @@ Naming: keep the user's existing naming style if their account has one (check `a
 
 ## Output (plan)
 
-Headline: "Launch plan: 4 campaigns, ₹X/din kul budget, N keywords." Add one line with the account effect: "Account ka kul daily budget ₹A → ₹B/din" (sum of enabled campaigns' budgets before and after, from `amazon_ads_db_list_campaigns`).
+Headline: "Launch plan: 4 campaigns, ₹X/din kul budget, N keywords." Add the spending ceiling ("Zyada se zyada kharcha ₹X/din, 14 din mein ₹Y") and one line with the account effect: "Account ka kul daily budget ₹A → ₹B/din" (sum of enabled campaigns' budgets before and after, from `amazon_ads_db_list_campaigns`).
 
 1. Campaign table: name | type | budget/din | default bid.
 2. Keyword table: keyword | match | suggested bid | kyun chuna.
