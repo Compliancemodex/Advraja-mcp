@@ -34,9 +34,9 @@ Those lines are examples of tone; write the same ideas in the user's language. N
 2. 📉 ACoS kam karna hai (`advraja-cut-waste`, `advraja-fix-bids`, `placement-optimizer`)
 3. 📈 Sales badhani hai (`advraja-grow-sales`, `advraja-budget-optimizer`, `exact-graduation`)
 4. ➕ Aur options
-Under the popup, in the chat text, add the support line (6j).
+Above the popup, in the chat text, add the compact support line with the real WhatsApp link and email address (6j).
 
-**Main menu, page 2** (after ➕ Aur options): 🆕 Naya campaign banao (`launch-campaign`) · 🕵️ Competitor / brand keywords dhundo (`competitor-targeting`) · 💬 Support (6j) · 🚪 Exit / kuch aur.
+**Main menu, page 2** (after ➕ Aur options): 🆕 Naya campaign banao (`launch-campaign`) · 🕵️ Competitor / brand keywords dhundo (`competitor-targeting`) · 💬 Support (6j, show the full block at once) · 🚪 Exit / kuch aur.
 
 **Step 4. Go into the topic, then keep the thread going.** After the user picks, ask the next related question only if you really need it, as a popup with 2–3 real choices plus 🚪 Exit / kuch aur:
 - 📉 ACoS kam karna hai → "ACoS kaise kam karein?" 💸 Faltu kharcha band karo (search terms, keywords) · 🔧 Bids theek karo · 📍 Placement dekho.
