@@ -18,6 +18,7 @@ Do not wait to be asked. After any other Advraja skill, and in the account revie
 | Winning search terms (from `advraja-grow-sales`) have no exact keyword | One exact "harvest" campaign, each term in an ad group with the product that sold |
 | A product has good ACoS and is budget-capped | A separate single-product campaign with its own budget, so it stops competing with weak products |
 | One campaign carries many unrelated products | Split by product family into separate ad groups or campaigns (see Structure rules) |
+| A campaign's structure is the problem, not the product (see "Rebuild instead of repair") | A clean new campaign for the same product (same SKU), then ask to pause the old one |
 | A sale or festival is coming | A short-run campaign for the sale products (`sale-season-prep`) |
 | A rival's product page converts for the same buyer | An ASIN-targeting campaign (`competitor-targeting`) |
 
@@ -30,6 +31,32 @@ Many users will not know how to structure it. Do not interrogate them. Decide yo
 4. **Structure:** build it from the Structure rules below. Do not ask about match types, ad groups or bids.
 5. **Keywords:** from `amazon_ads_get_keyword_recommendations` and Brand Analytics, plus the account's own converting search terms for similar products; remove irrelevant terms.
 6. Show the plan in the colour-coded tables and ask with the approval buttons. Create nothing before the yes.
+
+### What the Autopilot decides on its own
+
+Never ask the user these. Decide from the data, say each choice and its reason in one line, and show the plan:
+
+| Decision | Rule |
+|---|---|
+| Which campaign types | Always an **auto** campaign to discover. Add an **exact** campaign only when the product already has converting search terms (from `advraja-grow-sales`) or when the account has a similar product with winners. Add **phrase** (reach) once there are at least 5 relevant researched keywords. Add **product targeting** only when real competitor or complementary ASINs exist in the data or the user gave them; never invent ASINs. |
+| How many ad groups | One ad group per product family (1 to 5 similar products). A product with strong sales gets its own ad group. Never more than about 10 ad groups in one campaign; split into a second campaign beyond that. |
+| What each ad group targets | Auto: the four auto targets with a lower bid on loose and substitute matches. Exact and phrase: the researched keywords of that family, 8 to 15 per ad group. Product targeting: the chosen ASINs, with the product's own ASINs excluded. |
+| Bids and budget | Starting bid = the product's recent average CPC or the tool's suggested bid, capped at break-even CPC; budget from the account's own spend, split as in the Structure rules. |
+| Negatives | The standard overlap negatives between the new campaigns, and negatives for terms the account already knows are waste. |
+| Placement | Start at 0% to 10% for Top of Search on an exact campaign only if the product already converts there; otherwise leave placements at 0% for the first 14 days. |
+
+## Rebuild instead of repair
+
+Sometimes the product is fine and the campaign is the problem. Suggest a clean rebuild only when the numbers show it, once per campaign, never as a reflex:
+- The same product has ACoS at or under target in other campaigns, but in this campaign it is above 1.5 × target with at least 50 clicks over 30 days; or
+- the campaign mixes unrelated product families in one ad group, or mixes match types in an ad group, or holds more than about 20 ad groups that are hard to tell apart; or
+- most of its spend sits in a few keywords or targets that are locked by cooldowns while the rest of the structure cannot be fixed by small bid changes.
+
+Then say it in plain words with the numbers ("Ye product aapke dusre campaign mein 31% ACoS par bik raha hai, is campaign mein 74%. Structure ki wajah se lag raha hai, product ki wajah se nahi."), and offer a rebuild:
+1. Show the plan for the new campaign with the **same product and the same SKU** (the Autopilot decides the structure) and ask with the approval buttons.
+2. After it is created, ask separately, as a popup, what to do with the old one, with the money at stake and the Undo recipe: ⏸️ Old ads pause karo (recommended, so the two campaigns do not bid against each other) · 👀 Pehle 7 din dono chalne do · 🚪 Exit / kuch aur. If the old campaign holds other products as well, pause only the ads of the moved SKUs and say so; offer to pause the whole campaign only when the user names it. A pause can be undone any time, and old history stays.
+3. Ask the protected-item question in plain words only if the old campaign looks like a defence campaign for the user's own products (`advraja-core` 3).
+4. Put a check-up date 7 days later in the change log and offer a read-only review for that day.
 
 ## Structure rules (best practice, used when the user gives no preference)
 
