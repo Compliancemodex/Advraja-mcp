@@ -4,12 +4,12 @@ Advraja gives Claude 27 ready-made skills for Amazon Sponsored Products ads: aud
 
 ## What you get
 
-- Skills: step-by-step workflows such as full-audit, advraja-fix-bids, advraja-cut-waste, exact-graduation, lock-calendar and anomaly-alert. Begin with getting-started.
+- Skills: step-by-step workflows such as full-audit, advraja-fix-bids, advraja-cut-waste, exact-graduation, lock-calendar and anomaly-alert. Begin with getting-started, which greets you, picks your account and shows a menu of common tasks.
 - Connector: the Advraja connector, which lets Claude read your campaign reports and apply approved changes to the Amazon Ads profile you have linked.
 
 ## How to use it
 
-Link your Amazon Ads profile in Advraja when asked, then ask Claude in plain words, for example "Audit my campaigns" or "Which bids should I fix?"
+Setup has two parts: add the Advraja plugin, and connect the Advraja connector when Claude asks you to. Then link your Amazon Ads profile in Advraja when asked, then ask Claude in plain words, for example "Audit my campaigns" or "Which bids should I fix?"
 
 ## Safety
 

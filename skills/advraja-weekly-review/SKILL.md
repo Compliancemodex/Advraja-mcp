@@ -17,7 +17,7 @@ Follow `advraja-core` for setup, defaults, safety limits, approval and reply sty
 7. Next top 3 actions in the order of money, each handed to the right skill.
 
 ## Output
-Headline: one line of the week. Table 1: batch | what changed | before → after | verdict chip. Table 2: next 3 actions. Then the approval popup: ⭐ the top action · another action · 🔀 Something else · ✅ That's all. After the user answers, run the loop in `advraja-core` 6h: do exactly what the button means, show the result card, then keep going in the same topic.
+Headline: one line of the week. Table 1: batch | what changed | before → after | verdict chip. Table 2: next 3 actions. Then the approval popup: ⭐ the top action · another action · 🔀 Something else · 🚪 Exit / kuch aur. After the user answers, run the loop in `advraja-core` 6h: do exactly what the button means, show the result card, then keep going in the same topic.
 
 ## Scheduling
 Offer once: "Har Monday subah ye review chalaon?" If a scheduled-task tool is available, create a read-only weekly task that runs this skill and notifies the user. A scheduled run never applies changes; it ends with the actions and waits for the user.

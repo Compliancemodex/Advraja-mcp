@@ -15,7 +15,7 @@ Follow `advraja-core` for setup, defaults, safety limits, approval and reply sty
 5. Show the 90-day plan on one line per event, then ask which event to build in detail.
 
 ## Output
-Headline: "Agle 90 din mein N events aapke products ke liye kaam ke hain." Table: event | dates (and source) | products | lead-in start | suggested lift | chip (🟢 history supports it, 🟨 estimate). Popup: ⭐ the nearest event · another event · 📅 Put reminders in scheduled tasks · ✅ That's all. Building the plan hands over to `sale-season-prep` (lead-in, during, roll-back). After the user answers, run the loop in `advraja-core` 6h: do exactly what the button means, show the result card, then keep going in the same topic.
+Headline: "Agle 90 din mein N events aapke products ke liye kaam ke hain." Table: event | dates (and source) | products | lead-in start | suggested lift | chip (🟢 history supports it, 🟨 estimate). Popup: ⭐ the nearest event · another event · 📅 Put reminders in scheduled tasks · 🚪 Exit / kuch aur. Building the plan hands over to `sale-season-prep` (lead-in, during, roll-back). After the user answers, run the loop in `advraja-core` 6h: do exactly what the button means, show the result card, then keep going in the same topic.
 
 ## Never
 State a festival or sale date without a source, promise a sales lift, or change anything from this skill; changes go through `sale-season-prep` with approval.

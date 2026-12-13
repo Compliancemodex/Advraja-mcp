@@ -17,6 +17,14 @@ Follow `advraja-core` for setup, defaults, safety limits, approval and reply sty
 | ASIN-shaped search term with ≥ 15 clicks, 0 orders, in auto or category campaigns | Negative product target (`ASIN_SAME_AS`) |
 | User's own ASINs showing up as targets | Flag it: decide whether self-targeting is wanted (brand defence) |
 
+## Entry: find competitor brand keywords (from the start menu)
+
+Use this when the user picks "Competitor / brand keywords dhundo" or asks for competitor brand keywords.
+1. Ask which product, as a popup "Kis product ke liye competitor keywords dhundein?": the user's top 2 products by ad spend (from `amazon_ads_db_advertised_product_performance`, shown by product name, never a bare ASIN) · ✏️ Main khud likhta hoon (competitor brand names the user types) · 🚪 Exit / kuch aur.
+2. Collect candidates only from real data, never from memory: (a) search terms that already reach the account and contain a brand name that is not the user's own (`amazon_ads_db_search_term_performance`, `winners_only=false`, `min_clicks=5`), (b) the tool's keyword ideas for that product (`amazon_ads_get_keyword_recommendations`), (c) Brand Analytics search terms if the account has that data (`amazon_brand_analytics_search_terms`), (d) the brand names the user typed. If a source has no rows, say so in one line and carry on with the others.
+3. Ask once whether each brand is the user's own or a competitor's when it is unclear (`advraja-core` 3). Never target the user's own brand as a competitor.
+4. Show the candidates as cards (`advraja-core` 6k): brand term, why it is a candidate (orders, clicks or "aapki list se"), a safe starting bid capped at break-even CPC, and the action chip ➕ Naya keyword. Add them as phrase or exact keywords in a small test campaign for that product, with the standard approval popup. Say plainly that competitor terms often convert less, so start with a low budget and review after 7 days.
+
 ## Steps
 
 **First, know the user's own ASINs:** collect every ASIN from `amazon_ads_db_advertised_product_performance`. An `ASIN_SAME_AS` target on one of these is self-targeting (brand defence), not competitor targeting — report it in its own section ("Apne product pages par ads"). Only ASINs outside this list count as competitors. If no competitor ASIN shows up in the data, say so and ask the user for 3–5 competitor ASINs instead of inventing any.

@@ -9,12 +9,19 @@ Follow `advraja-core` for setup, defaults, safety limits, approval and reply sty
 
 This skill is the written, complete version. For a quick weekly list use `advraja-account-review`.
 
+## Step 0. Scope (always first)
+If the user did not name a campaign or product, ask which one to audit before pulling anything big.
+1. Read the account's enabled campaigns once with `amazon_ads_db_campaign_performance` (`order_by=spend`, `limit` of at least 200, last 30 days ending 3 days ago) and add enabled campaigns that have no row from `amazon_ads_db_list_campaigns` as "naya, data nahi". Keep only the chosen account.
+2. Show the list as cards (`advraja-core` 6k): up to 8 enabled campaigns, biggest spend first, each with spend, orders and ACoS badge, and a last line "…aur N campaigns".
+3. Ask with a popup "Kis ka audit karein?": ⭐ Poora account (all campaigns) · the top-spend campaign by name · the second campaign by name · 🚪 Exit / kuch aur. The user can type any other campaign name or its number from the list.
+4. A single-campaign audit runs the sections below for that campaign only (pass its `campaign_id`) and says so at the top.
+
 ## Window
-Default 60 days ending 3 days ago (more data = fairer judgement), with the last 30 days vs the previous 30 for trends. Say this at the top.
+Default last 30 days ending 3 days ago for the picture of now. Add the previous 30 days only as a trend, and only after the check in `advraja-core` 4a (same campaigns in both windows; paused-now campaigns shown as their own line, "ab band"). Never present a trend made by subtracting a short window from a long one. Say the window at the top.
 
 ## Sections (run each, using the rules of the named skill, but do not apply anything)
 
-1. **Account snapshot** — spend, sales, orders, ACoS, ROAS, CPC, CVR; 30 vs 30 trend (`amazon_ads_db_campaign_performance`).
+1. **Account snapshot** — spend, sales, orders, ACoS, ROAS, CPC, CVR for the running campaigns, with the paused-now campaigns' spend on a separate line, and a trend only if it passes the check above (`amazon_ads_db_campaign_performance`).
 2. **Product-level view** — which ASINs make money from ads, which only spend (`product-level-view` rules).
 3. **Wasted spend** — zero-sale terms, loss-making keywords/targets, dead products (`advraja-cut-waste`).
 4. **Growth** — harvestable search terms (`advraja-grow-sales`), capped winners (`advraja-budget-optimizer`), search-volume gaps (`search-opportunity`, if Brand Analytics data exists).
@@ -25,7 +32,7 @@ Default 60 days ending 3 days ago (more data = fairer judgement), with the last 
 
 ## Report format
 
-Build the report as a document the owner can keep and share (a doc artifact if available; otherwise in the reply).
+Build the report as a document the owner can keep and share (a doc artifact if available; otherwise in the reply). Lists of keywords, search terms, campaigns and products are cards (`advraja-core` 6k).
 
 1. **Summary (top, ½ page):** 3–5 lines in plain language. "Aapka account mahine ka ₹X kharch karke ₹Y sale laata hai (ACoS Z%). ₹A/mahina bina sale ke ja raha hai. ₹B ki extra sale ka mauka hai."
 2. **Score per section:** Achha / Theek / Dhyan do, with one reason each.
@@ -35,7 +42,7 @@ Build the report as a document the owner can keep and share (a doc artifact if a
 
 4. **Section details** — short, each with its own table, the maths, and what was left alone and why.
 5. **What Advraja cannot see** — stock, listing quality, price, reviews, Buy Box. Mention if the data hints at them.
-6. **Next steps** — a popup (`advraja-core` 6b): "Kaunse actions queue karoon?" with the top 3 actions, "✅ Top 10 sab", "⏸️ Abhi sirf report".
+6. **Next steps** — a popup (`advraja-core` 6b): "Kaunse actions queue karoon?" ⭐ the top action · ✅ Top 10 sab · ⏸️ Abhi sirf report · 🚪 Exit / kuch aur.
 
 Every recommendation must name a product and a keyword or campaign. No generic tips ("optimize your listings") without data.
 

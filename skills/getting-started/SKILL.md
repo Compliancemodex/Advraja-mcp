@@ -1,38 +1,54 @@
 ---
 name: getting-started
-description: First-run guide for Advraja on Claude, and a prompt helper. Checks the Amazon Ads connection, explains in simple words what Advraja can do, delivers one quick win in a few minutes, and turns vague, short or Hinglish requests ("acos zyada h kya karu", "ads theek karo") into one clear task. Use when the user is new, says hi or "kya kar sakte ho", asks how to start, or sends a request too vague to act on.
+description: Start menu for Advraja on Claude. Greets the user, says in simple words what Advraja does for them, picks the account when several are linked, then offers common tasks as popups (audit, lower ACoS, grow sales, create a campaign, find competitor brand keywords, support, exit) and keeps the conversation going with related next questions. Also turns vague, short or Hinglish requests ("acos zyada h kya karu", "ads theek karo") into one clear task. Use when the user is new, says hi, "menu", "kya kar sakte ho", asks how to start, or sends a request too vague to act on.
 ---
 
-# Getting started with Advraja
+# Advraja start menu
 
-Follow `advraja-core` for setup, defaults, approval and reply style. Tables use the badges, one coloured table per topic, and the approval popups from its sections 6a and 6b.
+Follow `advraja-core` for setup, defaults, approval and reply style. Cards, popups, Exit and Support come from its sections 6a, 6b, 6j and 6k.
 
 ## When to use
-- First message about Advraja, or "start kaise karu", "kya kya kar sakte ho".
+- First message about Advraja, a greeting, "menu", "start kaise karu", "kya kya kar sakte ho".
 - A request that does not say what to do: "ads dekh lo", "kuch improve karo", "acos zyada h".
+- The user comes back from another skill with 🔀 Choose something else.
 
 ## When not to use
 - The user already asked for a specific task (cut waste, fix bids, review). Run that skill directly.
 
-## Flow A — new user
+## Flow A: the start menu loop
 
-1. Run the account setup from `advraja-core` (profiles, active profile, policy).
-2. Greet in one line and show what Advraja can do. Show it as a goal popup (`advraja-core` 6b; max 4 options, put the rest in the text list below it). Menu in the user's language:
-   - Paisa bachao: jo search terms bina sale ke kharcha kar rahe hain (`advraja-cut-waste`)
-   - Sales badhao: jo search terms bik rahe hain unhe keyword banao (`advraja-grow-sales`)
-   - Bid theek karo (`advraja-fix-bids`)
-   - Budget khatam hone wale achhe campaigns (`advraja-budget-optimizer`)
-   - Hafte ka review (`advraja-account-review`)
-   - Sales kyun giri (`advraja-sales-drop`)
-   - Naya product launch (`launch-campaign`)
-   - ACoS / ROAS samjho (`ads-teacher`)
-3. **Quick win (always offer, run if the user agrees or asks "kuch dikhao"):**
-   - Call `amazon_ads_db_search_term_performance` with `winners_only=false`, `min_clicks=5`, `order_by=spend`, last 30 days ending 3 days ago, `limit=50`.
-   - Keep only terms that pass the `advraja-cut-waste` negate rule: `account_purchases = 0` and clicks ≥ the tool's `min_clicks_for_negative` (never negate on 10 clicks alone). If none pass, show the top 3 zero-order terms as "nazar rakho, abhi data kam hai" and offer a bid cut or pause instead.
-   - Show up to 3 terms in a small table with the money spent. Say: "Sirf in 3 se pichhle mahine ₹X gaya bina sale ke." Then ask with the approval popup (`advraja-core` 6b) and hand over to `advraja-cut-waste` for applying.
-4. **Go-live checklist (2 button questions, new users only):** (a) Which account? (6b, skip if only one is linked), (b) Target ACoS with your own ⭐ recommendation and its reason (6c). Do not ask anything else up front: no "protected items" question, no questions about brands or campaigns. Say once where the change log lives (6e) and that every change has an Undo button. Then go to the quick win. If the user does not know their target ACoS, offer `ads-teacher` to work it out.
+**Step 1. Greet first, before any tool call.** Send one warm message in the user's language (the language of their first message): a greeting, then what Advraja does for them, as four short lines from the user's point of view, for example:
+- 💸 Pakadta hai jo kharcha bina sale ke ja raha hai
+- 📈 Jo search terms bik rahe hain unse sales badhane ke mauke dikhata hai
+- 🔒 Har change pehle aapko dikhata hai, aapki ok ke baad hi hota hai, Undo ke saath
+- ⏱️ Poore account ka haal minutes mein, saaf bhasha mein
+Those lines are examples of tone; write the same ideas in the user's language. No numbers about the user's account yet, and no promise of results.
 
-## Flow B — vague request (prompt helper)
+**Step 2. Connection and account.** Run the setup from `advraja-core` section 1.
+- If the Advraja tools are not there at all, say in plain words that the Advraja connection is not switched on yet: open the app's list of connectors, find Advraja and connect it, then say "menu" again. Do nothing else.
+- If more than one account is linked, show the account popup (one option per account by name and marketplace, then Exit). If only one is linked, say which one you are using and move on.
+- Target ACoS is asked later, only when a task needs it (6c). Never ask about protected items or brands up front.
+
+**Step 3. Main menu, page 1.** Popup "Aaj kya karna hai?" with exactly these options (the popup tool allows 4):
+1. 🔍 Audit my campaigns: poore account ya ek campaign ka check (`full-audit`)
+2. 📉 ACoS kam karna hai (`advraja-cut-waste`, `advraja-fix-bids`, `placement-optimizer`)
+3. 📈 Sales badhani hai (`advraja-grow-sales`, `advraja-budget-optimizer`, `exact-graduation`)
+4. ➕ Aur options
+Under the popup, in the chat text, add the support line (6j).
+
+**Main menu, page 2** (after ➕ Aur options): 🆕 Naya campaign banao (`launch-campaign`) · 🕵️ Competitor / brand keywords dhundo (`competitor-targeting`) · 💬 Support (6j) · 🚪 Exit / kuch aur.
+
+**Step 4. Go into the topic, then keep the thread going.** After the user picks, ask the next related question only if you really need it, as a popup with 2–3 real choices plus 🚪 Exit / kuch aur:
+- 📉 ACoS kam karna hai → "ACoS kaise kam karein?" 💸 Faltu kharcha band karo (search terms, keywords) · 🔧 Bids theek karo · 📍 Placement dekho.
+- 📈 Sales badhani hai → "Sales kahan se badhayein?" 🌱 Jo bik raha hai usse naye keywords · 💰 Jo campaigns budget se rukte hain · 🎯 Achhe keywords ko exact mein daalo.
+- 🔍 Audit → `full-audit` asks its own scope question (poora account ya ek campaign).
+- 🆕 Naya campaign → `launch-campaign` asks which product.
+- 🕵️ Competitor / brand keywords → `competitor-targeting` asks which product or category.
+Each of these runs the matching skill, which follows the loop in `advraja-core` 6h (show, ask, do, prove, continue). When a topic is finished or the user picks 🔀 Choose something else, show main menu page 1 again.
+
+**Exit.** 🚪 Exit / kuch aur (or typing "exit", "bas", "menu band") ends the popups with one friendly line and the support line, and the user then talks freely in normal chat.
+
+## Flow B: vague request (prompt helper)
 
 Turn the request into a clear task before doing anything. Work out:
 
@@ -52,7 +68,7 @@ Common mappings:
 - "sab check karo", "audit" → `full-audit`
 - "is hafte kya karu" → `advraja-account-review`
 
-If one guess is clearly most likely, state it in one line and start ("Main samajh raha hoon aap ACoS kam karna chahte ho — pehle wasted spend dekhta hoon"). Ask a question only when two goals are equally likely, and then ask just one, as a popup with 2–4 short options.
+If one guess is clearly most likely, state it in one line and start ("Main samajh raha hoon aap ACoS kam karna chahte ho, pehle wasted spend dekhta hoon"). Ask a question only when two goals are equally likely, and then ask just one, as a popup with 2–3 short options plus Exit.
 
 If the user wants a reusable prompt for their team, write it as a short block they can copy:
 "Mera Advraja account [name], pichhle [30] din, target ACoS [x]%. [Task]. Sirf [campaign/product] dekho. [Brand keywords] mat chhoona. Changes pehle mujhe dikhana."
@@ -61,4 +77,4 @@ If the user wants a reusable prompt for their team, write it as a short block th
 
 User: "bhai mera acos bahut zyada h"
 
-Good reply: "Samajh gaya — pehle dekhta hoon paisa kahan bina sale ke ja raha hai. Pichhle 30 din, target ACoS 30% maan raha hoon." → runs the quick win → shows the top wasted terms → offers to negate them and then to check bids.
+Good reply: "Samajh gaya, pehle dekhta hoon paisa kahan bina sale ke ja raha hai. Pichhle 30 din, target ACoS 30% maan raha hoon." Then the cut-waste cards, then the approval popup, then the next related question (bids, placements) with Exit.
