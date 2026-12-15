@@ -7,6 +7,8 @@ description: Start menu for Advraja on Claude. Greets the user, says in simple w
 
 Follow `advraja-core` for setup, defaults, approval and reply style. Cards, popups, Exit and Support come from its sections 6a, 6b, 6j and 6k.
 
+**Language.** Every quoted sample line, button label and message in this skill is an example of tone and is often Hinglish. Write the same idea in the language of the user's latest typed message and follow `advraja-core` 6n: an English user gets no Hindi or Hinglish words at all.
+
 ## When to use
 - First message about Advraja, a greeting, "menu", "start kaise karu", "kya kya kar sakte ho".
 - A request that does not say what to do: "ads dekh lo", "kuch improve karo", "acos zyada h".

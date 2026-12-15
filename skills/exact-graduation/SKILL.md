@@ -7,6 +7,8 @@ description: Move proven keywords from phrase, broad or auto campaigns into exac
 
 Follow `advraja-core` for setup, defaults, safety limits, approval and reply style. This is the follow-up to `launch-campaign`: phrase and broad keywords find searches, exact keywords scale the ones that work. It shares its rules with `advraja-grow-sales`.
 
+**Language.** Every quoted sample line, button label and message in this skill is an example of tone and is often Hinglish. Write the same idea in the language of the user's latest typed message and follow `advraja-core` 6n: an English user gets no Hindi or Hinglish words at all.
+
 ## Rules
 | Rule | Default |
 |---|---|

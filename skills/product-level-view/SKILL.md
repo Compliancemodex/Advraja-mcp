@@ -7,6 +7,8 @@ description: Show Amazon ad performance per product (ASIN/SKU) through Advraja â
 
 Follow `advraja-core` for setup, defaults, safety limits, approval and reply style. Tables use the badges, one coloured table per topic, and the approval popups from its sections 6a and 6b.
 
+**Language.** Every quoted sample line, button label and message in this skill is an example of tone and is often Hinglish. Write the same idea in the language of the user's latest typed message and follow `advraja-core` 6n: an English user gets no Hindi or Hinglish words at all.
+
 ## Steps
 1. `amazon_ads_db_advertised_product_performance`, default window, `order_by=spend`, `limit=200`. Add `asin` if the user named one.
 2. Group rows by ASIN across campaigns: total spend, sales, orders, clicks, ACoS, CVR, CPC, and how many campaigns it runs in.

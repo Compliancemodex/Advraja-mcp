@@ -7,6 +7,8 @@ description: Weekly review for an Amazon Ads account through Advraja — what ch
 
 Follow `advraja-core` for setup, defaults, safety limits, approval and reply style. This skill is read-only until the user approves.
 
+**Language.** Every quoted sample line, button label and message in this skill is an example of tone and is often Hinglish. Write the same idea in the language of the user's latest typed message and follow `advraja-core` 6n: an English user gets no Hindi or Hinglish words at all.
+
 ## Steps
 1. Build the list of changes from `amazon_ads_db_change_history` first (last 7 days, the chosen account; it shows old and new values and failures), then add changes made outside Advraja from the performance data: `last_changed_at`, `last_change`, `placement_*` and `strategy_*` fields on `amazon_ads_db_campaign_performance` (`advraja-core` 6i). Then add the "Advraja change log" document (6e) for reasons and older notes. Read only its last rows; it can be very large and out of date. Say how recent its last entry is. If there is no log, review the last 7 days from performance data only.
 2. List change batches from the last 7 to 28 days whose check date has arrived (7 days; 14 for placement and strategy).

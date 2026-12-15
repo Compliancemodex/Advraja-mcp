@@ -7,6 +7,8 @@ description: Show which product (ASIN) runs in which campaigns and ad groups thr
 
 Follow `advraja-core` for setup, defaults, safety limits, approval and reply style. Tables, buttons, confidence badges and the cross-check come from its sections 6a to 6f. This skill only reads data until the user presses an action button.
 
+**Language.** Every quoted sample line, button label and message in this skill is an example of tone and is often Hinglish. Write the same idea in the language of the user's latest typed message and follow `advraja-core` 6n: an English user gets no Hindi or Hinglish words at all.
+
 ## Steps
 1. Window: the standard window (30 days ending 3 days ago).
 2. Read where each product runs: `amazon_ads_db_advertised_product_performance` for the window, `limit=500`. Each row has `asin`, `campaignId`, `adId`, spend, sales, orders, clicks.

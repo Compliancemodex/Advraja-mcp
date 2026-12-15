@@ -7,6 +7,8 @@ description: Explain why Amazon ad sales or orders dropped, using Advraja data â
 
 Follow `advraja-core` for setup, defaults, safety limits, approval and reply style. Tables use the badges, one coloured table per topic, and the approval popups from its sections 6a and 6b.
 
+**Language.** Every quoted sample line, button label and message in this skill is an example of tone and is often Hinglish. Write the same idea in the language of the user's latest typed message and follow `advraja-core` 6n: an English user gets no Hindi or Hinglish words at all.
+
 ## Periods
 - If the user names dates, use them.
 - Otherwise: "drop period" = last 7 complete days (ending 3 days ago, the standard window in `advraja-core`; say that the newest days are still filling in); "before" = the 7 days before that. If the drop started earlier ("pichhle mahine se"), compare 30 vs 30.

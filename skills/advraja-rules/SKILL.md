@@ -7,6 +7,8 @@ description: Set up simple if-then rules for an Amazon Ads account through Advra
 
 Follow `advraja-core` for setup, defaults, safety limits, approval and reply style. Popups come from its sections 6b and 6c, the change log and undo from 6e, spending limits from 3b.
 
+**Language.** Every quoted sample line, button label and message in this skill is an example of tone and is often Hinglish. Write the same idea in the language of the user's latest typed message and follow `advraja-core` 6n: an English user gets no Hindi or Hinglish words at all.
+
 ## What a rule is
 
 One sentence in the shape **when [measure] [is above / below] [number] for [days], then [action]**, on named campaigns. The user builds it from buttons, the way a task is created in Claude, not by typing a formula.

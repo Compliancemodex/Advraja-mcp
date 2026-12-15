@@ -7,6 +7,8 @@ description: Plan and build a complete Sponsored Products launch for a new or un
 
 Follow `advraja-core` for setup, defaults, safety limits, approval and reply style. Tables use the badges, one coloured table per topic, and the approval popups from its sections 6a and 6b.
 
+**Language.** Every quoted sample line, button label and message in this skill is an example of tone and is often Hinglish. Write the same idea in the language of the user's latest typed message and follow `advraja-core` 6n: an English user gets no Hindi or Hinglish words at all.
+
 ## When to suggest a campaign (advise by situation)
 
 Do not wait to be asked. After any other Advraja skill, and in the account review, check these situations. When one matches, say it in one line with the numbers and offer the campaign as a button ("🆕 Build it for me").

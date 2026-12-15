@@ -7,6 +7,8 @@ description: Find Amazon Ads money going to products that cannot sell — out of
 
 Follow `advraja-core` for setup, defaults, safety limits, approval and reply style.
 
+**Language.** Every quoted sample line, button label and message in this skill is an example of tone and is often Hinglish. Write the same idea in the language of the user's latest typed message and follow `advraja-core` 6n: an English user gets no Hindi or Hinglish words at all.
+
 ## What Advraja can and cannot see
 Advraja has ad reports, not inventory. Say this once. Use the best source available:
 1. **If a seller-data connector is available** (for example an Amazon seller-data tool in this session), read inventory, listing status and buy box from it. Use it for stock, suppressed and inactive status.

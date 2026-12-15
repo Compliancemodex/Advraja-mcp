@@ -7,13 +7,15 @@ description: Find search-demand opportunities with Amazon Brand Analytics data i
 
 Follow `advraja-core` for setup, defaults, safety limits, approval and reply style. Tables use the badges, one coloured table per topic, and the approval popups from its sections 6a and 6b.
 
+**Language.** Every quoted sample line, button label and message in this skill is an example of tone and is often Hinglish. Write the same idea in the language of the user's latest typed message and follow `advraja-core` 6n: an English user gets no Hindi or Hinglish words at all.
+
 ## Data notes
 - Brand Analytics needs Brand Registry. If the tools return no data, say: "Brand Analytics data nahi mila — ye sirf Brand Registry wale accounts mein aata hai, ya abhi sync nahi hua." Then say which of the two is missing (SQP switched on for the ASINs in ASIN Management, or the sync has not run yet and the Advraja team can run it) and offer `advraja-grow-sales` instead (works from ads data).
 - Data is weekly (Sunday–Saturday). Default = last complete week; for stability also check the 3 weeks before.
 - `amazon_brand_analytics_sqp` is per profile and per ASIN. `amazon_brand_analytics_search_terms` is market-wide across the user's accounts.
 
 ## Steps
-1. **SQP for the user's ASINs:** `amazon_brand_analytics_sqp`, `order_by=search_query_volume`, `limit=200`, optionally `asin`.
+1. **SQP for the user's ASINs (shares are percent numbers; group rows by query, one line per query):** `amazon_brand_analytics_sqp`, `order_by=search_query_volume`, `limit=200`, optionally `asin`.
 2. For each query compute or read: search volume, the ASIN's impression share, click share, purchase share, and its click → purchase rate vs the market's.
 3. **Ads coverage:** check whether each query is already targeted — `amazon_ads_db_search_term_performance` with `query_contains` (does it get ad traffic?) and `amazon_ads_db_keyword_performance` with `keyword_text_contains` (is it a keyword?).
 4. Classify (defaults — change here):

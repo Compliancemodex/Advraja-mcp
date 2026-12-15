@@ -7,6 +7,8 @@ description: Plan the next 90 days of Amazon Ads around Indian festivals and sho
 
 Follow `advraja-core` for setup, defaults, safety limits, approval and reply style.
 
+**Language.** Every quoted sample line, button label and message in this skill is an example of tone and is often Hinglish. Write the same idea in the language of the user's latest typed message and follow `advraja-core` 6n: an English user gets no Hindi or Hinglish words at all.
+
 ## Steps
 1. Look up the dates with **two separate searches**: (a) Amazon India's announced sale events, (b) Indian festival dates (Hindu, regional and gifting days) for the coming months. Festival and sale dates change every year; never write them from memory. A search can return last year's dates. If this year's event is not announced yet, say "abhi announce nahi hua, andaza [month]" and use the 🟨 chip. Tell the user where each date came from.
 2. Pick only the events that fit the user's products. Judge from product names in `amazon_ads_db_advertised_product_performance` and the categories they sit in (gifting, home, jewellery, puja, fashion, and so on). Do not list all festivals.

@@ -7,6 +7,8 @@ description: Explain Amazon Ads terms and ideas in simple Hinglish or English us
 
 Follow `advraja-core` for reply style. This skill changes nothing in the account. Tables use the badges, one coloured table per topic, and the approval popups from its sections 6a and 6b.
 
+**Language.** Every quoted sample line, button label and message in this skill is an example of tone and is often Hinglish. Write the same idea in the language of the user's latest typed message and follow `advraja-core` 6n: an English user gets no Hindi or Hinglish words at all.
+
 ## Part 1 — explain a term
 
 1. Give the meaning in one simple line.

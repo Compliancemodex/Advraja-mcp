@@ -7,6 +7,8 @@ description: Watch an Amazon Ads account for sudden problems through Advraja —
 
 Follow `advraja-core` for setup, defaults, safety limits, approval and reply style. This skill only reads; it never applies a change on its own.
 
+**Language.** Every quoted sample line, button label and message in this skill is an example of tone and is often Hinglish. Write the same idea in the language of the user's latest typed message and follow `advraja-core` 6n: an English user gets no Hindi or Hinglish words at all.
+
 ## Method
 1. Baseline: the 14 days **before** the latest 3 complete days (the window must not overlap the one you compare). Use per-day averages.
 2. Compare the most recent complete 3 days at account level and for each of the top 10 campaigns by spend, with `amazon_ads_db_campaign_performance` (`order_by=spend`, see `advraja-core` 4a). Also check that enabled campaigns missing from the report are listed as "no data".

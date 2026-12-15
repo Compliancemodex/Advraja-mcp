@@ -7,6 +7,8 @@ description: Find Amazon Ads overlap through Advraja — the same product advert
 
 Follow `advraja-core` for setup, defaults, safety limits, approval and reply style (tables 6a, popups 6b/6c, loop 6h). For the one-product questions use the same four choices as `launch-campaign` ("Check every product first, and keep asking until each one is settled").
 
+**Language.** Every quoted sample line, button label and message in this skill is an example of tone and is often Hinglish. Write the same idea in the language of the user's latest typed message and follow `advraja-core` 6n: an English user gets no Hindi or Hinglish words at all.
+
 ## Two kinds of overlap
 
 **A. Same product, many campaigns.** `amazon_ads_db_advertised_product_performance` (30 days, all rows, no limit trimming) grouped by ASIN, with campaign names from `amazon_ads_db_list_campaigns`. Count only enabled campaigns with spend. Cross-check totals per product (`advraja-core` 6d), never by one ad group report.

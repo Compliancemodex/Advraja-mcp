@@ -7,6 +7,8 @@ description: Tidy an Amazon Ads account through Advraja by archiving dead items 
 
 Follow `advraja-core` for setup, defaults, safety limits, approval and reply style. This is different from `structure-cleanup` (which fixes how live campaigns work): this removes dead weight. Archiving cannot be undone in Amazon, so be stricter than for a pause.
 
+**Language.** Every quoted sample line, button label and message in this skill is an example of tone and is often Hinglish. Write the same idea in the language of the user's latest typed message and follow `advraja-core` 6n: an English user gets no Hindi or Hinglish words at all.
+
 ## Candidates (all must pass)
 1. `amazon_ads_db_list_campaigns` with `include_ad_groups=false`, once for `state=PAUSED` and once for `state=ENDED` (a big list is too long to read at once). Keep only the chosen account's rows by `profile_id` (these rows have no `seller_name`; map it from `amazon_ads_list_linked_profiles`).
 2. A campaign is a candidate when it is PAUSED or ended and has **no row in `amazon_ads_db_campaign_performance`** for the last 60 days (`order_by=spend`, high limit; rows with spend 0 count as no spend). The tools do not give a last-spend date, so the table says "60 din mein 0", not a date. It must not be scheduled to start later (`startDate`).

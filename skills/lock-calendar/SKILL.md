@@ -7,6 +7,8 @@ description: Show what is locked and when it unlocks on an Amazon Ads account th
 
 Follow `advraja-core` for setup, defaults, safety limits, approval and reply style. This skill only reads.
 
+**Language.** Every quoted sample line, button label and message in this skill is an example of tone and is often Hinglish. Write the same idea in the language of the user's latest typed message and follow `advraja-core` 6n: an English user gets no Hindi or Hinglish words at all.
+
 ## Steps
 1. Get every enabled campaign of the chosen account with `amazon_ads_db_campaign_performance` (`order_by=spend`, `limit` of at least 200, the standard window). Add enabled campaigns that have no row from `amazon_ads_db_list_campaigns` (`state=ENABLED`, `include_ad_groups=false`) as "no data yet".
 2. For each campaign row read `next_change_allowed_at` (this is the **budget** lock; `last_change` shows the budget move), `placement_next_change_allowed_at` and `strategy_next_change_allowed_at`. Keyword and target bids lock **per item** (7 days and 25 new clicks) and are not in the campaign row: for the campaigns the user cares about read `last_changed_at`, `next_change_allowed_at` and `cooldown_clicks_remaining` from `amazon_ads_db_keyword_performance` (and `amazon_ads_db_target_performance` for auto campaigns), with `campaign_id` and a `limit` large enough. If the result says `truncated`, raise the limit or say how many were not read. A note that data "starts later than asked" is normal for a campaign created after the window start: leave it out. A keyword can still be locked after its date if clicks remain.
