@@ -8,7 +8,7 @@ description: Find search-demand opportunities with Amazon Brand Analytics data i
 Follow `advraja-core` for setup, defaults, safety limits, approval and reply style. Tables use the badges, one coloured table per topic, and the approval popups from its sections 6a and 6b.
 
 ## Data notes
-- Brand Analytics needs Brand Registry. If the tools return no data, say: "Brand Analytics data nahi mila — ye sirf Brand Registry wale accounts mein aata hai, ya abhi sync nahi hua." Then offer `advraja-grow-sales` instead (works from ads data).
+- Brand Analytics needs Brand Registry. If the tools return no data, say: "Brand Analytics data nahi mila — ye sirf Brand Registry wale accounts mein aata hai, ya abhi sync nahi hua." Then say which of the two is missing (SQP switched on for the ASINs in ASIN Management, or the sync has not run yet and the Advraja team can run it) and offer `advraja-grow-sales` instead (works from ads data).
 - Data is weekly (Sunday–Saturday). Default = last complete week; for stability also check the 3 weeks before.
 - `amazon_brand_analytics_sqp` is per profile and per ASIN. `amazon_brand_analytics_search_terms` is market-wide across the user's accounts.
 
