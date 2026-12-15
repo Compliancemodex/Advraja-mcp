@@ -17,7 +17,7 @@ Follow `advraja-core` for setup, defaults, safety limits, approval and reply sty
 2. **Which campaigns lost the most sales:** same data, per campaign, sorted by sales lost.
 3. **For the top 3 losing campaigns, check what changed:**
 
-   - **Change history:** performance rows carry `last_change`, `strategy_last_change` and `placement_last_change` with dates. A change that lines up with the start of the drop is strong evidence — mark it "pakka" and quote it ("6 Dec: bidding strategy 'up and down' se 'down only' kiya gaya").
+   - **Change history:** read `amazon_ads_db_change_history` for that campaign first (every change made through Advraja, with date, old and new value). Then performance rows carry `last_change`, `strategy_last_change` and `placement_last_change` with dates. A change that lines up with the start of the drop is strong evidence — mark it "pakka" and quote it ("6 Dec: bidding strategy 'up and down' se 'down only' kiya gaya").
    - Campaign state, budget, bidding strategy, placement %: `amazon_ads_db_list_campaigns` (current values). Ask the user if they or someone changed settings, since Advraja keeps a log of changes made through it ("Past executions").
    - Budget running out: spend ≈ budget every day now but not before.
    - Keywords/targets: `amazon_ads_db_keyword_performance` and `amazon_ads_db_target_performance` per campaign for both periods — which ones lost clicks (bid cut? paused? outbid?) or lost orders.
