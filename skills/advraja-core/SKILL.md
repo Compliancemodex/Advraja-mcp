@@ -165,30 +165,9 @@ Write it as `🟢 24.1%`, so the number and its colour sit in one cell.
 **Headline above every table**
 One bold line with the money, using a colour emoji: `🔴 **₹18,400/mahina bina sale ke ja raha hai**` or `🟢 **₹42,000 extra sale ka mauka**`.
 
-**Example**
+**Examples.** A worked table example is in `references/table-style.md`.
 
-🔴 **Pichhle 30 din mein ₹9,870 aise search terms par gaya jinse 0 sale aayi**
-
-| # | Product | Search term | Spend | Orders | ACoS | Action | Bachat/mahina |
-|---:|---|---|---:|---:|---:|---|---:|
-| 1 | Steel Bottle …7XQ2 | steel bottle for kids free | ₹4,210 | 0 | 🔴 — | ⛔ Negative | ₹4,210 |
-| 2 | Steel Bottle …7XQ2 | copper bottle | ₹3,140 | 0 | 🔴 — | ⛔ Negative | ₹3,140 |
-| 3 | Lunch Box …K9P1 | tiffin box 3 tier | ₹2,520 | 1 | 🔴 98.2% | 🔻 Bid kam | ₹1,260 |
-| | **Total** | | **₹9,870** | **1** | | | **₹8,610** |
-
-**One table per topic, each with its own colour**
-Never mix topics in one table. Give every topic its own table with a coloured header line, so the reader can tell them apart at a glance.
-
-| Topic | Chat header | Page colour (header / light fill) |
-|---|---|---|
-| Wasted spend, negatives, pauses | 🟥 **⛔ Paisa barbaad** | `#C62828` / `#FDECEA` |
-| Growth, harvest, new keywords | 🟩 **🌱 Sales badhao** | `#2E7D32` / `#E8F5E9` |
-| Bids | 🟦 **🔧 Bids** | `#1565C0` / `#E3F2FD` |
-| Budgets | 🟧 **💰 Budget** | `#EF6C00` / `#FFF8E1` |
-| Placements and strategy | 🟪 **📍 Placement** | `#6A1B9A` / `#F3E5F5` |
-| Products | 🟦 **📦 Products** | `#00838F` / `#E0F7FA` |
-| Search demand (Brand Analytics) | 🟦 **🔍 Search opportunity** | `#283593` / `#E8EAF6` |
-| Structure and cleanup | ⬜ **🧹 Structure** | `#37474F` / `#ECEFF1` |
+**One table per topic, each with its own colour.** Never mix topics in one table. Give every topic its own header line with its colour square: 🟥 waste (negatives, pauses), 🟩 growth, 🟦 bids, products and search demand, 🟧 budgets, 🟪 placements and strategy, ⬜ structure. The page hex colours for each topic are in `references/table-style.md`.
 
 **Big reports and rich pages**
 For long outputs (`full-audit`, `client-report`, weekly `advraja-account-review`, any answer with more than 2 tables), if the app can publish a page, doc or artifact, build the report there with real colours and keep only a short summary table in the chat. Follow the layout in `references/report-template.md` in this skill: it describes the topic colours above, status chips (🟢 / 🟡 / 🔴 / ⚪), a sticky summary strip with the headline money number, and a coloured action chip per row. Fill it with the real numbers; never leave sample rows in. If the app cannot publish pages, use the coloured chat tables above.
@@ -291,20 +270,9 @@ Do not ask before logging and never offer a popup or button for it ("write to lo
 
 **2. Undo.** Keep the old value of every change in the log row. After applying, show the buttons "↩️ Undo this batch" and "✅ Keep". Undo applies the old values back, one by one, and logs it. Be honest about limits: pauses, state changes and negatives can be reversed at any time; a bid, budget, placement or strategy change may be blocked by its cooldown, so say so and do not promise it.
 
-**2b. Undo recipe (what "undo" means for each action).**
-| Action | Undo | Limit |
-|---|---|---|
-| Pause (campaign, ad group, ad, keyword, target) | set back to ENABLED | none |
-| Negative keyword or target added | remove that negative | none |
-| Negative removed | add it again | none |
-| Bid change | apply the old bid | cooldown (7 days and 25 new clicks) may block it |
-| Budget change | apply the old budget | 7-day cooldown |
-| Placement or strategy change | apply the old values | 14-day cooldown |
-| New campaign, ad group, keyword or ad | pause it (Amazon does not delete) | none |
-| Archive | cannot be undone | say so before applying |
-Show the recipe for the actual batch in the result card, with the old values.
+**2b. Undo recipe.** Pauses, state changes and added negatives can be undone at any time; a bid, budget, placement or strategy change can be blocked by its cooldown (bids 7 days and 25 new clicks, budget 7 days, placement and strategy 14 days); a new campaign, ad group, keyword or ad is undone by pausing it; an archive cannot be undone, so say so before applying. Show the recipe with the old values in the result card. The full table is in `references/log-undo.md`.
 
-**2c. Partly done or failed writes.** After any batch, count each item as done, failed or skipped. Show ✅ / ❌ per item with the plain reason (cooldown, policy, wrong profile, Amazon error). Use 🟩 when all done, 🟨 when some are not done, 🟥 when none. For failed items offer: try again, leave it, or choose another way. Never say "done" for a batch that is 🟨, and never retry a failed bulk call blindly: retry only the failed items, once.
+**2c. Partly done or failed writes.** Count each item as done, failed or skipped, show ✅ or ❌ per item with the plain reason, use 🟩 all done, 🟨 some not done, 🟥 none; retry only the failed items, once, and never say done for a 🟨 batch. Details in `references/log-undo.md`.
 
 **3. Before and after tracker.** For each batch, write a one-line check date (usually 7 days later; 14 for placement and strategy changes). If a scheduled-task tool is available, offer **once per chat** (not after every batch) to schedule read-only check-ups for the dates in the log, with buttons "📅 Haan, har check-up ke liye" (every check-up from this chat, now and later; say the list of dates) · "📅 Sirf ye wala" · "⏭️ Nahi". Name each task "Advraja check-up [campaign or item] [date]"; its prompt is complete on its own, says which account, what changed and when, which numbers to compare, and "do not apply any change". If the user said yes to every check-up, create the later ones without asking again and list them in the result card. Read the result card's reminder line from the tool's answer, never from hope. At the review, compare the same metrics for the same length of time before and after, and say it in one line ("After the pauses: ACoS 43% → 36%, spend −₹690/month, orders unchanged"). Flag when the window is too short or sale days distort it; never claim a result the data does not show.
 
