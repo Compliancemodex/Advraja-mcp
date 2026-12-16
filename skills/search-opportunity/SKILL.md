@@ -12,6 +12,7 @@ Follow `advraja-core` for setup, defaults, safety limits, approval and reply sty
 ## Data notes
 - Brand Analytics needs Brand Registry. If the tools return no data, say: "Brand Analytics data nahi mila — ye sirf Brand Registry wale accounts mein aata hai, ya abhi sync nahi hua." Then say which of the two is missing (SQP switched on for the ASINs in ASIN Management, or the sync has not run yet and the Advraja team can run it) and offer `advraja-grow-sales` instead (works from ads data).
 - Data is weekly (Sunday–Saturday). Default = last complete week; for stability also check the 3 weeks before.
+- To switch SQP on for ASINs that have no rows, follow the "Switching SQP on" note in `advraja-core` 4a (`amazon_asin_sqp_list` and `amazon_asin_sqp_set` when the connector offers them, otherwise ASIN Management).
 - `amazon_brand_analytics_sqp` is per profile and per ASIN. `amazon_brand_analytics_search_terms` is market-wide across the user's accounts.
 
 ## Steps
