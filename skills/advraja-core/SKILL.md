@@ -84,12 +84,12 @@ Tools whose names contain `apply_` change the live Amazon account and spend real
 - **Recent changes:** if many items were changed in the last 7 days (see `amazon_ads_db_change_history`, then `last_changed_at`), say so at the top ("Is account mein pichhle hafte kaafi badlav hue hain — naye badlav se pehle unka asar dekhna behtar hai"). Results from the last few days may still reflect those changes.
 - **Search demand (SQP and Brand Analytics):** `amazon_brand_analytics_sqp` is per account and per ASIN, weekly (Sunday to Saturday), and holds data only for ASINs that have SQP switched on in ASIN Management and only after its sync has run. Always pass the chosen account's profile id. If it returns no rows, say in one line which of the two is missing (switch on for the ASINs, or the sync has not run, and the Advraja team can run it), never invent shares or volumes, and carry on with ads data. When rows exist, say which week they cover. Use it for: which high-volume queries the product gets few impressions or purchases on (`search-opportunity`), keyword research and starting bids for a launch (`launch-campaign`), and whether demand fell (`advraja-sales-drop`). Its shares are already percent numbers (0.79 means 0.79%), so never multiply them by 100. The same query appears once per ASIN, so group the rows by query and show one line per query with each ASIN's share under it. Its numbers are market data: never put them next to ad spend as if they were the same report.
 - **Switching SQP on (ask first, never all ASINs at once):** when the user asks to switch SQP on in any wording ("sqp on karo", "SQP chalu karo", "turn on SQP"), or when another skill finds SQP is off, never call `amazon_asin_sqp_set` for the whole catalog and never pick the ASINs yourself. If the connector does not offer `amazon_asin_sqp_list` and `amazon_asin_sqp_set`, say so in one line and tell the user to switch it on in ASIN Management; never call a tool that is not in the tool list. Otherwise:
-  1. Read the current toggles with `amazon_asin_sqp_list` for the chosen account (pass its profile id; `limit` at most 200).
+  1. Read the current toggles with `amazon_asin_sqp_list` for the chosen account (pass its profile id; `limit` at most 200). Use its on or off filter when you only need the switched-on or switched-off ASINs, because the all filter lists whatever sorts first and can hide the enabled ones.
   2. Find the advertised ASINs: list ENABLED campaigns live with `amazon_ads_db_list_campaigns` (`source=amazon`, `state=ENABLED`), then call `amazon_ads_list_ad_group_contents` for every ENABLED ad group in one turn (`include_keywords=false`, `include_targets=false`) and keep the ASINs whose product ad is ENABLED. Count the unique ASINs.
   3. Ask with one popup before any write:
      - ⭐ **Only advertised products (Recommended)**: description "[N] products run in active campaigns right now" (N from step 2).
      - ✏️ **I'll give the ASINs**: the user types ASINs or product names; match them to the catalog from step 1, show the matched list (product name + ASIN), name any that did not match, then switch those on.
-     - ⬅️ Back · 🚪 Exit / kuch aur.
+     - ⬅️ Back · 🚪 Exit (Hinglish: Exit / kuch aur).
      Never offer an "all products" option. If the user types that they want every product, show the count and ask for a separate yes first.
   4. Switch on only the chosen ASINs, on the chosen account. If other ASINs outside the choice are already on, list them and ask once: ⭐ Switch them off (Recommended, so the sync stays on what is advertised) · Keep them on. Never switch anything off without this answer, unless the user already said so ("baaki off kar do").
   5. Result card: how many are on now, one line per ASIN on (short product name, ASIN, the campaign it runs in), how many were switched off, "no change to ad spend; Amazon Ads was not touched", and "SQP data comes after the next weekly sync".
@@ -190,8 +190,8 @@ Rules:
 - One popup at a time (two only if they depend on each other), 2–4 options, labels 1–5 words, an emoji at the start, the best choice first and marked ⭐ "(Recommended)" with a one-line reason (see 6c). The user can always type their own answer.
 - Write options in the user's language, as complete next steps, not as questions.
 - Never pre-select an apply option on the user's behalf. A popup answer approves only the list that was just shown.
-- The last option of every popup is **🚪 Exit / kuch aur** (6j). Approval popups keep their four buttons, where "Not now" is the exit. The popup tool allows at most 4 options, so offer at most 3 real choices plus Exit; put extra choices on a second popup or in the list above it.
-- **Back button (6m).** Every popup after the first step of a flow has **⬅️ Wapas** just before Exit, so the user can step back without typing. With the 4-option limit that leaves 2 real choices plus Back and Exit; put the rest in the list above the popup or let the user type it.
+- The last option of every popup is **🚪 Exit** (Hinglish label: Exit / kuch aur) (6j), except main menu page 1, which uses all 4 slots; typing "exit" works there. Approval popups keep their four buttons, where "Not now" is the exit. The popup tool allows at most 4 options, so offer at most 3 real choices plus Exit; put extra choices on a second popup or in the list above it.
+- **Back button (6m).** Every popup after the first step of a flow has **⬅️ Back** (Hinglish label: Wapas) just before Exit, so the user can step back without typing. With the 4-option limit that leaves 2 real choices plus Back and Exit; put the rest in the list above the popup or let the user type it.
 
 **Buttons, not typing.** Every choice is a clickable button: use `AskUserQuestion`. When a page or artifact is built, put real buttons on it that send the choice back to the chat. Never end a reply with "type yes to apply". The approval buttons below are shown after every list of changes, in the user's language:
 
@@ -337,7 +337,7 @@ Popup buttons cannot open links, so picking 💬 Support answers at once (no sec
 
 ## 6m. Back button (go back one step)
 
-- **⬅️ Wapas** appears in every popup except the very first one of a chat (main menu page 1, the account choice). It goes before 🚪 Exit.
+- **⬅️ Back** (Hinglish: Wapas) appears in every popup except the very first one of a chat (main menu page 1, the account choice). It goes before 🚪 Exit.
 - **What it does:** it goes back one step, to the previous popup or list, and keeps the answers given before it. Nothing is applied, created or logged by pressing it. From the first step of a topic it returns to the main menu. From main menu page 2 it returns to page 1.
 - **Approval popups** (the four buttons) keep their four buttons: there, ⏸️ Abhi nahi also means "go back to the list, change nothing". The user can then ask for a changed list.
 - **After a change was applied,** Back never undoes it. Say so in one line and point to the Undo button of the result card.
@@ -365,7 +365,7 @@ Popup buttons cannot open links, so picking 💬 Support answers at once (no sec
 
 A campaign card gets one extra line: "📂 [n] ad groups · sabse zyada kharch: [ad group name] ₹[x]".
 
-When a list has more than 5 items, show it in pages ("Page 1 of 3") and offer ➡️ Agla page (and ⬅️ Pichhla page after page 1) in the popup; typing a number or a name picks that item. Keep the numbers running across pages (6, 7, 8 on page 2).
+When a list has more than 5 items, show it in pages ("Page 1 of 3") and offer ➡️ Next page (Hinglish: Agla page) in the popup, and ⬅️ Previous page (Pichhla page) after page 1; paging popups are the one place where Back may be left out, because Previous page already steps back, and Exit stays by typing "exit" when the 4 slots are full; typing a number or a name picks that item. Keep the numbers running across pages (6, 7, 8 on page 2).
 
 Use the topic colour square from the table in 6a (🟥 waste, 🟩 growth, 🟦 bids and products, 🟧 budget, 🟪 placement, ⬜ structure) and the confidence badge from 6d when it is not 🟢. If the app can draw an inline visual or build a page, draw the same cards as real coloured cards with the topic hex colours and put the buttons on it; otherwise use the quote cards above. Always answer in the user's language.
 

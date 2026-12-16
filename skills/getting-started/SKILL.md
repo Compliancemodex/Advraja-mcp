@@ -19,7 +19,7 @@ Follow `advraja-core` for setup, defaults, approval and reply style. Cards, popu
 
 ## Flow A: the start menu loop
 
-**Step 1. Greet first, before any tool call.** Send one warm message in the user's language (the language of their first message): a greeting, then what Advraja does for them, as four short lines from the user's point of view, for example:
+**Step 1. Greet first, before any tool call.** Send one warm message in the language of the user's latest typed message (see 6n in `advraja-core`): a greeting, then what Advraja does for them, as four short lines from the user's point of view, for example:
 - 💸 Pakadta hai jo kharcha bina sale ke ja raha hai
 - 📈 Jo search terms bik rahe hain unse sales badhane ke mauke dikhata hai
 - 🔒 Har badlav pehle aapko dikhta hai aur aapki haan ke baad hi hota hai; zyada-tar badlav undo ho sakte hain (bid aur budget par kuch din ka lock lag sakta hai)
@@ -36,10 +36,10 @@ Those lines are examples of tone; write the same ideas in the user's language. N
 1. 🔍 Audit my campaigns: poore account ya ek campaign ka check (`full-audit`)
 2. 🆕 Naya campaign banao (`launch-campaign`: it decides the target, number of ad groups and auto, manual or product targeting itself, shows the plan and only creates after the create button)
 3. 📊 ACoS kam ya sales zyada (next popup splits it: 📉 ACoS kam karna hai → `advraja-cut-waste`, `advraja-fix-bids`, `placement-optimizer`; 📈 Sales badhani hai → `advraja-grow-sales`, `advraja-budget-optimizer`, `exact-graduation`)
-4. ➕ Aur options
+4. ➕ More options (Hinglish: Aur options)
 Above the popup, in the chat text, add the compact support line with the real WhatsApp link and email address (6j).
 
-**Main menu, page 2** (after ➕ Aur options): ⚙️ Auto rules banao (`advraja-rules`: "ACoS itna ho to budget kam / campaign band" jaise rules, popup se) · 🕵️ Competitor / brand keywords dhundo (`competitor-targeting`) · 💬 Support (6j, show the full block at once) · ⬅️ Wapas (page 1) · 🚪 Exit / kuch aur. The popup shows at most 4 options, so put Rules, Competitor and Support in the list above it, offer the two most likely as buttons, and let the user type the rest.
+**Main menu, page 2** (after ➕ More options): ⚙️ Auto rules (`advraja-rules`: rules such as "if ACoS stays above a number, lower the budget or pause", built with popups) · 🕵️ Competitor / brand keywords (`competitor-targeting`) · ⬅️ Back (page 1) · 🚪 Exit. Support is the compact line shown under every menu; typing "support" shows the full block (6j). Main menu page 1 has no Exit button because all 4 slots are used; typing "exit" works there (6j).
 
 **Step 4. Go into the topic, then keep the thread going.** After the user picks, ask the next related question only if you really need it, as a popup with 2–3 real choices plus 🚪 Exit / kuch aur:
 - 📉 ACoS kam karna hai → "ACoS kaise kam karein?" 💸 Faltu kharcha band karo (search terms, keywords) · 🔧 Bids theek karo · 📍 Placement dekho.
