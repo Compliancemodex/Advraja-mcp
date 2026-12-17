@@ -25,6 +25,9 @@ A Day Parting schedule is stored in Advraja and run by Advraja's own scheduler (
 | Remove | `amazon_dayparting_delete` |
 | Put Amazon back to the original values | `amazon_dayparting_force_revert` |
 | What each run did | `amazon_dayparting_logs`, then `amazon_dayparting_log_details` (`execution_log_id`) for old → new per campaign and any errors |
+| Which campaigns have hourly data | `amazon_dayparting_ams_campaigns` (`profile_id`; `require_traffic` true by default lists only campaigns with Marketing Stream traffic). Its `campaign_id` values feed the two tools below and `amazon_dayparting_create` |
+| Hour × weekday numbers | `amazon_dayparting_hourly_metrics` (`campaign_ids` comma-separated, `profile_id`, `last_n_days` 1–120, default 30). Returns `metrics[day][hour]` with impressions, clicks, spend, orders, sales, ACoS, ROAS, CTR, CPC. With `entries_json` (`[{"day":"Mon","hour":9}]`) it returns only the latest occurrence of those cells, as the Advraja screen does |
+| Day bands | `amazon_dayparting_performing_hours` (`profile_id`, optional `campaign_ids`): average sales for 7am–2pm, 3pm–10pm and 11pm–6am, each marked high, avg, low or no_sale against the overall average. Built from orders and sales only, with no spend |
 
 **Rules JSON.** An array of rules, each `{"action": ..., "value": ..., "entries": [{"day": "Mon", "hour": 9}, ...]}`. Actions: `increase_budget`, `decrease_budget`, `target_budget`, `increase_bid`, `decrease_bid`, `target_bid`, `enabled`, `paused`. For increase / decrease the value is a percent; for `target_*` it is an amount in the account currency; `enabled` and `paused` take no value. Hours are 0–23 in IST (`"time": "3 PM"` also works). **One action family per schedule**: budget, bid or campaign state, never mixed (mixed rules are rejected). Set `scheduler_type` to the same family.
 
@@ -32,13 +35,28 @@ A Day Parting schedule is stored in Advraja and run by Advraja's own scheduler (
 
 1. Account and profile per `advraja-core` 1. Writes and campaign ids belong to the **active profile**: switch it first and pass `profile_id`.
 2. Read the existing schedules: `amazon_dayparting_list` with `status=all` for the account. **A campaign can be in only one active schedule**; creating or activating one that overlaps fails. Show any overlap and ask whether to edit that schedule instead.
-3. **Hourly data:** Advraja's reports are daily, with no hour-of-day sales or clicks (see `advraja-core` 4a, "Hourly data", for how to re-check when the user says it has been synced; a schedule's `metric` field is empty, so schedules carry no hourly numbers either). Never claim which hours sell best from Advraja data, and never invent an hourly pattern. Build the hours from what the user knows (their business hours, when orders come in, a known slow night), or offer a cautious test (for example lower bids 20% from 0:00 to 6:00) and judge it later on daily numbers, before vs after, per `advraja-core` 6e. Say this in one line.
+3. **Hourly data:** read it with the steps in "Hourly data: check it before you trust it" below. If the check passes, suggest the hours from the data. If it fails, say why in one line, and build the hours from what the user knows (their business hours, when orders come in, a known slow night), or offer a cautious test (for example lower bids 20% from 0:00 to 6:00) and judge it later on daily numbers, before vs after, per `advraja-core` 6e. Never invent an hourly pattern.
 4. Pick campaigns from `amazon_ads_db_campaign_performance` (spend, ACoS) and `amazon_ads_db_list_campaigns`: name each campaign, its budget and current state. Skip campaigns younger than 14 days and protected items unless the user names them.
+
+## Hourly data: check it before you trust it
+
+Marketing Stream data arrives as events that Amazon keeps correcting, and a new subscription starts nearly empty. Before any hour is called good or bad:
+1. **Which campaigns:** `amazon_dayparting_ams_campaigns` for the chosen account. Campaigns missing from it have no hourly data; say so.
+2. **Pull the cells:** `amazon_dayparting_hourly_metrics` for those campaigns, `last_n_days` = the same window as the daily report you compare with (default 30, ending 3 days ago is not possible here, so say the window counts back from today). Save large results to a file and total them with code, not by reading.
+3. **Coverage check (all must pass):**
+   - **Spend coverage:** total hourly spend is at least 80% of the same campaigns' spend in `amazon_ads_db_campaign_performance` for the same dates. Below that, the hourly data is partial.
+   - **Days covered:** every weekday has traffic cells, and at least 14 days of traffic exist. Count the weekdays that have spend or clicks above 0.
+   - **Negative cells:** impressions, clicks or spend below 0 are Amazon corrections that arrived without their original rows. A few are normal; if more than about 10% of cells are negative, the data is still filling in.
+   - **Hours with no spend:** a block of hours showing 0 or negative spend while daily spend is steady means those hours are not synced yet, not that ads were off.
+4. **If the check fails:** show one short table (hourly spend vs daily-report spend, days with traffic, number of negative cells) and say plainly: "ghante ka data aa raha hai par abhi adhoora hai ([x]% kharcha dikh raha hai, [n] din). [date] ke baad dobara dekhenge". Offer a reminder for about 14 days later. Do not suggest hours from it.
+5. **If the check passes:** group the cells by hour (all days) and by day × hour block. Judge each hour on **ACoS and orders together**, not on sales alone, and only for hours with at least 20 clicks in the window; mark the rest ⚪ "data kam". Compare each hour with the account's daily ACoS from `amazon_ads_db_campaign_performance`. A candidate for lower bids or a pause: ACoS above 1.5 × target with 20+ clicks, or 20+ clicks and 0 orders. A candidate for higher bids or budget: ACoS at or under target with 3+ orders. Show the maths per hour block.
+6. **`performing_hours` bands** come from orders and sales only, with no spend, so they show when people buy, not whether the ads pay off there. Use them as a hint next to the hourly ACoS, never alone, and never as the reason for cutting bids at night.
+7. Say the source in one line above any hourly table: "Ghante ka data: Amazon Marketing Stream, [dates], [x]% kharcha cover".
 
 ## Build with popups (one step at a time, ⭐ Recommended with a reason)
 
 1. **What should change?** ⭐ Bids lower at night (cuts waste, low risk) · Budget up in busy hours · Campaign off at night, on in the morning.
-2. **Which hours and days?** Offer ready blocks (Night 0:00–6:00 · Office hours 9:00–18:00 · Evening 18:00–23:00 · Weekend all day) and ✏️ own hours. Always write the hours in IST.
+2. **Which hours and days?** If the hourly check passed, put the block the data supports first as ⭐ with its numbers in the description ("raat 12–6: ₹[x] kharcha, [n] orders, ACoS [y]%"). Otherwise offer ready blocks (Night 0:00–6:00 · Office hours 9:00–18:00 · Evening 18:00–23:00 · Weekend all day) and ✏️ own hours. Always write the hours in IST.
 3. **How much?** Bids: −10% to −30% (⭐ −20%), raises at most +20% (`advraja-core` 3). Budget: raise at most +30%, cut up to −50%. Show the limit as the recommended size.
 4. **Which campaigns?** ⭐ the ones you name · the top spenders (list them by name).
 
@@ -61,6 +79,8 @@ Tell the user in plain words which campaigns go back to which values, and get a 
 
 ## Reviewing existing schedules ("day parting dikhao", "day parting ka data")
 
+"Day parting ka data" can mean the schedules or the hourly numbers. Show both when unclear: the schedules first (below), then a one-line hourly check result from "Hourly data: check it before you trust it" with an offer to show the full hourly table.
+
 1. `amazon_dayparting_list` with `status=all` (both accounts unless the user named one). For each schedule show: name, account, type (budget / bid / on-off), status, campaigns by name, number of rules (`logical_rule_count`), and whether it is changing Amazon right now (`is_applied`, snapshot counts).
 2. `amazon_dayparting_logs` (all, or per `day_parting_id`). No rows means no schedule has ever applied or reverted anything: say that plainly ("kabhi chala hi nahi, Amazon par koi asar nahi"). `amazon_dayparting_log_details` needs an `execution_log_id` or a `day_parting_id`; never call it without one.
 3. Flag **empty schedules**: a draft or active schedule with 0 rules, or with no campaigns, does nothing even if activated. Show them as "khaali" and offer, with a popup: 🗑️ Remove the empty ones (they are not applied, so nothing on Amazon changes; still a yes first, since delete cannot be undone) · ➕ Build a real schedule · 🚪 Exit.
@@ -78,4 +98,4 @@ When the user asks "kya hua" or after the first run: `amazon_dayparting_logs` fo
 
 ## Never
 
-Mix budget, bid and state rules in one schedule. Claim best hours without hourly data. Pause, edit or delete an applied schedule without restoring the original values. Raise spend without showing the ceiling and getting a yes. Put the schedule's changes in a Claude scheduled task: Advraja runs it.
+Mix budget, bid and state rules in one schedule. Claim best hours from hourly data that failed the coverage check, or from the `performing_hours` bands alone. Pause, edit or delete an applied schedule without restoring the original values. Raise spend without showing the ceiling and getting a yes. Put the schedule's changes in a Claude scheduled task: Advraja runs it.
