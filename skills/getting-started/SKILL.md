@@ -1,13 +1,13 @@
 ---
 name: getting-started
-description: Start menu for Advraja on Claude. Greets the user, says in simple words what Advraja does for them, picks the account when several are linked, then offers common tasks as popups (audit, lower ACoS, grow sales, create a campaign, find competitor brand keywords, support, exit) and keeps the conversation going with related next questions. Also turns vague, short or Hinglish requests ("acos zyada h kya karu", "ads theek karo") into one clear task. Use when the user is new, says hi, "menu", "kya kar sakte ho", asks how to start, or sends a request too vague to act on.
+description: Start menu for Advraja on Claude. Greets the user, says in simple words what Advraja does for them, picks the account when several are linked, then offers common tasks as popups (audit, lower ACoS, grow sales, create a campaign, stock and organic-sales reports, find competitor brand keywords, support, exit) and keeps the conversation going with related next questions. Also turns vague, short or Hinglish requests ("acos zyada h kya karu", "ads theek karo") into one clear task. Use when the user is new, says hi, "menu", "kya kar sakte ho", asks how to start, or sends a request too vague to act on.
 ---
 
 # Advraja start menu
 
 Follow `advraja-core` for setup, defaults, approval and reply style. Cards, popups, Exit and Support come from its sections 6a, 6b, 6j and 6k.
 
-**Language.** Every quoted sample line, button label and message in this skill is an example of tone and is often Hinglish. Write the same idea in the language of the user's latest typed message and follow `advraja-core` 6n: an English user gets no Hindi or Hinglish words at all.
+**Language.** The default language is English: greet, show the menu and label every button in English unless the user's typed message is in Hinglish or Hindi ("hi" or "menu" alone counts as English). Every quoted sample line, button label and message in this skill is an example of tone and is often Hinglish. Write the same idea in the language of the user's latest typed message and follow `advraja-core` 6n: an English user gets no Hindi or Hinglish words at all.
 
 ## When to use
 - First message about Advraja, a greeting, "menu", "start kaise karu", "kya kya kar sakte ho".
@@ -39,16 +39,23 @@ Those lines are examples of tone; write the same ideas in the user's language. N
 4. ➕ More options (Hinglish: Aur options)
 Above the popup, in the chat text, add the compact support line with the real WhatsApp link and email address (6j).
 
-**Main menu, page 2** (after ➕ More options): ⚙️ Auto rules (`advraja-rules`: rules such as "if ACoS stays above a number, lower the budget or pause", built with popups; for hour-of-day schedules such as "raat ko bids kam" it hands over to `dayparting`) · 🕵️ Competitor / brand keywords (`competitor-targeting`) · ⬅️ Back (page 1) · 🚪 Exit. Support is the compact line shown under every menu; typing "support" shows the full block (6j). Main menu page 1 has no Exit button because all 4 slots are used; typing "exit" works there (6j).
+**Main menu, page 2** (after ➕ More options): 📦 Reports: stock aur organic sales (opens the Reports popup below) · ⚙️ Auto rules (`advraja-rules`: rules such as "if ACoS stays above a number, lower the budget or pause", built with popups; for hour-of-day schedules such as "raat ko bids kam" it hands over to `dayparting`) · 🕵️ Competitor / brand keywords (`competitor-targeting`) · ⬅️ Back (page 1). Exit works by typing "exit" here, as on page 1, because all 4 slots are used. Support is the compact line shown under every menu; typing "support" shows the full block (6j). Main menu page 1 has no Exit button because all 4 slots are used; typing "exit" works there (6j).
+
+**Reports popup** (after 📦 Reports): "Kaunsi report dekhni hai?" with:
+1. 📦 Stock warehouse-wise: ASIN-wise FBA qty per warehouse, days of cover and low-stock items that still have ad spend (`amazon_fba_db_asin_fc_quantity`, rules in `advraja-core` 4a FBA stock; data up to today − 1). Description names the snapshot date, e.g. "16 Dec tak ka stock".
+2. 🌿 Organic vs ad sales: ASIN-wise total, organic and ad sales with TACoS (`amazon_organic_vs_ad_sales`, rules in `advraja-core` 4a organic; data up to today − 2). Description names the date range, e.g. "9–15 Dec".
+3. ⬅️ Back (page 2) · 🚪 Exit.
+After a report, the follow-up popup stays in the same thread (6h): from stock → ⭐ restock list (which ASIN, which warehouse, how many) · ads on low-stock products (`stock-listing-guard`); from organic → ⭐ products where bids can be cut safely (high organic share, high ACoS) · products that live on ads; then 🔀 Choose something else · 🚪 Exit.
 
 **Step 4. Go into the topic, then keep the thread going.** After the user picks, ask the next related question only if you really need it, as a popup with 2–3 real choices plus 🚪 Exit / kuch aur:
 - 📉 ACoS kam karna hai → "ACoS kaise kam karein?" 💸 Faltu kharcha band karo (search terms, keywords) · 🔧 Bids theek karo · 📍 Placement dekho.
 - 📈 Sales badhani hai → "Sales kahan se badhayein?" 🌱 Jo bik raha hai usse naye keywords · 💰 Jo campaigns budget se rukte hain · 🎯 Achhe keywords ko exact mein daalo.
-- 🔍 Audit → `full-audit` asks its own scope question (poora account ya ek campaign).
+- 🔍 Audit → `full-audit` asks its own scope question (whole account or one campaign) and, for one campaign, shows the campaigns as buttons so the user picks it; Claude never picks the campaign itself.
 - 📊 ACoS kam ya sales zyada → one popup first: "ACoS kam karna hai" or "Sales badhani hai", then the matching question below.
 - 🆕 Naya campaign → `launch-campaign` asks which product.
 - ⚙️ Auto rules → `advraja-rules` asks which rule to set up.
 - 🕵️ Competitor / brand keywords → `competitor-targeting` asks which product or category.
+- 📦 Reports → the Reports popup above; the report runs at once for the chosen account with default dates (no date question; the user can type other dates).
 Each of these runs the matching skill, which follows the loop in `advraja-core` 6h (show, ask, do, prove, continue). When a topic is finished or the user picks 🔀 Choose something else, show main menu page 1 again.
 
 **Exit.** 🚪 Exit / kuch aur (or typing "exit", "bas", "menu band") ends the popups with one friendly line and the support line, and the user then talks freely in normal chat.
