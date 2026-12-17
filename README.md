@@ -1,6 +1,6 @@
 # Advraja for Claude
 
-Advraja gives Claude 28 ready-made skills for Amazon Sponsored Products ads: audits, wasted-spend cleanup, bid fixes, search-term harvesting, budget and placement checks, campaign launch help, standing rules, anomaly alerts and weekly reviews.
+Advraja gives Claude 29 ready-made skills for Amazon Sponsored Products ads: audits, wasted-spend cleanup, bid fixes, search-term harvesting, budget and placement checks, campaign launch help, standing rules, hour-of-day schedules (dayparting), anomaly alerts and weekly reviews.
 
 ## What you get
 
@@ -19,6 +19,7 @@ Advraja can change live ads on your Amazon account. That includes creating campa
 - All spend added in one chat is limited to 30 percent of your account's current total daily budget. Going above it needs a separate yes with a number you choose.
 - Bid, budget, placement and strategy changes have waiting periods, and a change in them may not be reversible until the period ends. Archiving cannot be undone. Pausing, switching on and negatives can be reversed at any time.
 - Standing rules (the advraja-rules skill) start as "check and ask me": a daily read-only check proposes changes and waits for your yes. An optional auto-apply setting, off by default, can be switched on per rule and switched off any time. It can only reduce spend (lower a budget, pause), within limits you confirm: per change, per run and per week. It never raises spend or creates anything by itself.
+- Day Parting schedules (the dayparting skill) are run by Advraja at the hours you set, every week, until you pause them. Any schedule that raises a budget or bid shows the most it can add per day before you switch it on. Pausing or deleting a schedule while it is in effect restores the original values only when the skill asks Advraja to revert them, which it does.
 - The questions above are asked by the skills' instructions to Claude. The connector itself applies any change that Claude sends it, so use it only with skills you trust. What the connector enforces on its own: the waiting periods, a confirmation for "up and down" bidding, no deletes, and Amazon's own limits.
 
 ## Safety

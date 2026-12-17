@@ -44,7 +44,7 @@ Build the report as a document the owner can keep and share (a doc artifact if a
 | # | Action | Product | Keyword / campaign | ₹ impact/mahina | Effort | Skill |
 
 4. **Section details** — short, each with its own table, the maths, and what was left alone and why.
-5. **What Advraja cannot see** — stock, listing quality, price, reviews, Buy Box. Mention if the data hints at them.
+5. **Stock and organic** — total vs ad vs organic sales and TACoS (`amazon_organic_vs_ad_sales`) and FBA stock with days of cover (`amazon_fba_db_asin_fc_quantity`), per `advraja-core` 4a; if either is not synced, say so in one line. **What Advraja cannot see** — listing quality, price, reviews, Buy Box. Mention if the data hints at them.
 6. **Next steps** — a popup (`advraja-core` 6b): "Kaunse actions queue karoon?" ⭐ the top action · ✅ Top 10 sab · ⏸️ Abhi sirf report · 🚪 Exit / kuch aur.
 
 Every recommendation must name a product and a keyword or campaign. No generic tips ("optimize your listings") without data.

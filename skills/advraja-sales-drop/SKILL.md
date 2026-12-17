@@ -25,7 +25,8 @@ Follow `advraja-core` for setup, defaults, safety limits, approval and reply sty
    - Keywords/targets: `amazon_ads_db_keyword_performance` and `amazon_ads_db_target_performance` per campaign for both periods — which ones lost clicks (bid cut? paused? outbid?) or lost orders.
    - Placement mix: `amazon_ads_db_placement_performance` — did Top of Search share fall?
 4. **Search terms:** `amazon_ads_db_search_term_performance` (`winners_only=false`) for both periods — top converting terms that lost clicks or orders.
-5. **Products:** `amazon_ads_db_advertised_product_performance` — an ASIN that suddenly stopped getting impressions or orders often means stock-out, suppressed listing, lost Buy Box or price change. Advraja cannot see these; say "ye ads ke bahar ki problem lag rahi hai — Seller Central mein stock / listing / price check karo".
+5. **Products:** `amazon_ads_db_advertised_product_performance` — an ASIN that suddenly stopped getting impressions or orders often means stock-out, suppressed listing, lost Buy Box or price change. Check stock with `amazon_fba_db_asin_fc_quantity` (0 sellable units or 🔴 cover = "pakka" stock cause). Listing, Buy Box and price are not in Advraja; for those say "ye ads ke bahar ki problem lag rahi hai — Seller Central mein listing / price check karo".
+5b. **Total vs ad sales:** `amazon_organic_vs_ad_sales` with `group_by=summary` and `day` for both periods (same-dates rule in `advraja-core` 4a). It shows whether the drop is in ad sales, organic sales or both: organic falling while ads hold points to ranking, stock or listing; ads falling while organic holds points to the ads levers above.
 6. **Demand:** if Brand Analytics data exists, `amazon_brand_analytics_sqp` for the main ASIN — did search volume for its top queries fall (seasonality)?
 
 ## Output

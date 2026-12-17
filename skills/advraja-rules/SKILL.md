@@ -36,6 +36,8 @@ Say them in one short block and get the user's yes to **these exact numbers**:
 - **What happens at the limit:** the run stops changing and sends the rest as proposals.
 If the account's policy does not allow writes from a scheduled run, say so and keep "Check and ask me".
 
+**Time of day is not a rule here.** If the user wants changes at set hours or days ("raat ko band", "subah budget badhao"), use the `dayparting` skill: Advraja runs those schedules itself.
+
 ## Show first, then ask, then act
 
 Send the finished rule as its own message in plain words ("Agar 7 din tak ACoS 40% se upar rahe, to campaign ka budget 20% kam hoga. Jaanch roz subah. Sirf mujhe poochkar badlega."), with the numbers it would hit **today** on the account (a read-only dry run: which campaigns match now, their ACoS, spend, current budget and what would change). Then the popup: ✅ Rule save karo · ✏️ Kuch badlo · 👀 Pehle sirf dry run dekhne do · ⏸️ Abhi nahi. Save the rule only after the first button. Saving means creating the scheduled task and writing one line to the change log; say which in the result card.

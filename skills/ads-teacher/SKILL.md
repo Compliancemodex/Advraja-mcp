@@ -23,7 +23,7 @@ Quick reference:
 |---|---|
 | ACoS | Ad spend ÷ ad sales × 100 |
 | ROAS | Ad sales ÷ ad spend (ROAS 4 = ACoS 25%) |
-| TACoS | Ad spend ÷ total sales (ads + organic) × 100 — needs total sales from the user, Advraja ads data alone doesn't have it |
+| TACoS | Ad spend ÷ total sales (ads + organic) × 100 — read total sales from `amazon_organic_vs_ad_sales` (same dates on both sides, see `advraja-core` 4a); ask the user only if it returns no business data |
 | CPC | Spend ÷ clicks |
 | CTR | Clicks ÷ impressions × 100 |
 | CVR | Orders ÷ clicks × 100 |
