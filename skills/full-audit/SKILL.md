@@ -46,9 +46,9 @@ Build the report as a document the owner can keep and share (a doc artifact if a
 
 4. **Section details** — short, each with its own table, the maths, and what was left alone and why.
 5. **Stock and organic** — total vs ad vs organic sales and TACoS (`amazon_organic_vs_ad_sales`) and FBA stock with days of cover (`amazon_fba_db_asin_fc_quantity`), per `advraja-core` 4a; if either is not synced, say so in one line. **What Advraja cannot see** — listing quality, price, reviews, Buy Box. Mention if the data hints at them.
-6. **Next steps** — a popup (`advraja-core` 6b): "Kaunse actions queue karoon?" ⭐ the top action · ✅ Top 10 sab · ⏸️ Abhi sirf report · 🚪 Exit / kuch aur.
+6. **Next steps — the user chooses, never Claude.** The Top 10 table above is numbered, and every action in it is a candidate. Never pick two or three actions or campaigns on the user's behalf and offer only those. Ask with a popup (`advraja-core` 6b): ✅ All 10 actions (say the total money effect) · ☑️ Let me pick (then a multi-select popup that lists the actions by number, short name and money effect, in groups of 4 with a Next page button; a typed list such as "1, 3, 5" also works) · ⏸️ Report only · ⬅️ Back. Exit stays available by typing "exit". If the user already typed numbers or a campaign name, skip the popup and use them. If the Top 10 table has fewer than 4 rows, list them all in the popup instead.
 
 Every recommendation must name a product and a keyword or campaign. No generic tips ("optimize your listings") without data.
 
 ## After the report
-When the user picks actions, run the matching skill for just those items, show the exact changes, and follow its approval steps.
+When the user picks actions (by button or by typing numbers), run the matching skill for exactly those items and no others, show the exact changes, and follow its approval steps.
