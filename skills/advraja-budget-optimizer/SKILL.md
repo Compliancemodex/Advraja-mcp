@@ -25,6 +25,8 @@ Follow `advraja-core` for setup, defaults, safety limits, approval and reply sty
 
 ## Steps
 
+**Step 0. Scope: which campaign (always first).** Run the scope picker of `advraja-core` 6p before any big data pull and before the target ACoS question: Popup A "Poora account ([N] campaigns) ya ek campaign?" (⭐ Poora account · 🎯 Ek campaign chunta hoon · ⬅️ Back · 🚪 Exit); for one campaign, the numbered campaign list as its own message, then Popup B with campaign buttons + ➡️ Next + ⬅️ Back. Never pick the campaign yourself. Skip it only when the user already named a campaign, product, ad group or "poora account". With one campaign chosen, pass its `campaign_id` (and `ad_group_id` if chosen) to every data call below, and say the scope in the headline.
+
 1. `amazon_ads_db_campaign_performance`, default window, `order_by=spend`, `limit=100`.
 2. `amazon_ads_db_list_campaigns` to get each campaign's current daily budget, state, bidding strategy and portfolio.
 3. Average daily spend = spend ÷ number of days in the window. Compare with the daily budget.

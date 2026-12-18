@@ -1,11 +1,15 @@
 ---
 name: advraja-core
-description: Shared rules for every Advraja Amazon Ads task — account and profile setup, date windows, target ACoS, safety limits, approval before any change, number format and Hinglish replies. Load this before any other Advraja skill, or whenever the user works on their Amazon Ads account through the Advraja connector.
+description: Shared rules for every Advraja Amazon Ads task — account and profile setup, date windows, target ACoS, safety limits, approval before any change, number format and Hinglish replies. Load this before any other Advraja skill, or whenever the user works on their Amazon Ads account through the Advraja connector. On the first Advraja message of a chat, unless it names one specific task, run getting-started (the start menu) right after this.
 ---
 
 # Advraja core rules
 
 Every Advraja skill follows these rules. The conversation loop in 6h is the backbone of every chat: read it first. If another Advraja skill is running, these rules still apply. When a skill's own rule is stricter, the stricter rule wins.
+
+## 0. First message of a chat: the start menu
+
+The first time Advraja comes up in a chat (a greeting, "hi", "hello", "menu", "start", "Advraja", "mera account", a short or vague ads request, or the plugin's slash command with no clear task), load `getting-started` and run its start menu before anything else: greeting, account choice, main menu popup. Do this even when the message is only one word, and even when an earlier message in the chat was about something else. Skip the menu only when the first message already names one clear task ("cut waste", "Black Anklet ka audit karo", "SVORRA ka stock dikhao"): then run that skill directly, still doing the account setup in section 1. Later in the chat, typing "menu", "start" or "getting started" opens the start menu again.
 
 ## 1. Account setup (do this once per conversation, before the first data call)
 
@@ -205,11 +209,25 @@ For long outputs (`full-audit`, `client-report`, weekly `advraja-account-review`
 Whenever the user has to choose, use the `AskUserQuestion` tool (a popup with pre-written options) instead of asking them to type. If that tool is missing, ask in plain text with numbered options.
 
 Rules:
-- One popup at a time (two only if they depend on each other), 2–4 options, labels 1–5 words, an emoji at the start, the best choice first and marked ⭐ "(Recommended)" with a one-line reason (see 6c). The user can always type their own answer.
+- **One popup, one question.** Every `AskUserQuestion` call carries exactly one question, even though the tool accepts up to four. Never bundle several questions (price, cost, budget, profit) into one popup: if the user types an answer into the first box, the others come back empty. Ask the next question in the next popup, after the answer. The only exception is a multi-select list of rows to apply (one question with several ticks).
+- One popup at a time, 2–4 options, labels 1–5 words, an emoji at the start, the best choice first and marked ⭐ "(Recommended)" with a one-line reason (see 6c). The user can always type their own answer.
+- **The four slots (fixed formula, never improvise).** The popup tool shows at most 4 options. Fill them in exactly one of these shapes, so no choice ever has to be dropped silently:
+
+  | Popup kind | Slot 1 | Slot 2 | Slot 3 | Slot 4 |
+  |---|---|---|---|---|
+  | Main menu page 1 | Audit | Create campaign | ACoS or sales | More options |
+  | First popup of a flow (no earlier step) | ⭐ choice | choice | choice | 🚪 Exit |
+  | Any later popup in a flow | ⭐ choice | choice | ⬅️ Back | 🚪 Exit |
+  | After a result card (6h step 5) | ⭐ next step, same topic | another step | 🔀 Choose something else | 🚪 Exit |
+  | Picker or paging (campaigns, ad groups, products, rows) | item | item | ➡️ Next page | ⬅️ Back |
+  | Approval | the four approval buttons below | | | |
+
+  A later popup therefore has **2 real choices**. If a step has a 3rd real choice, do not drop it: name it in the popup question itself ("…? (Placement ke liye 'placement' likhein)"), where a popup cannot hide it, or move it to a second popup. In picker popups Exit works by typing "exit" and the question says "ya number/naam likhein".
 - Write options in the user's language, as complete next steps, not as questions.
 - Never pre-select an apply option on the user's behalf. A popup answer approves only the list that was just shown.
-- The last option of every popup is **🚪 Exit** (Hinglish label: Exit / kuch aur) (6j), except main menu page 1, which uses all 4 slots; typing "exit" works there. Approval popups keep their four buttons, where "Not now" is the exit. The popup tool allows at most 4 options, so offer at most 3 real choices plus Exit; put extra choices on a second popup or in the list above it.
-- **Back button (6m).** Every popup after the first step of a flow has **⬅️ Back** (Hinglish label: Wapas) just before Exit, so the user can step back without typing. With the 4-option limit that leaves 2 real choices plus Back and Exit; put the rest in the list above the popup or let the user type it.
+- The last option of every popup is **🚪 Exit** (Hinglish label: Exit / kuch aur) (6j), except main menu page 1 and picker popups, which use all 4 slots (see the table above); typing "exit" works there. Approval popups keep their four buttons, where "Not now" is the exit.
+- **Back button (6m).** Every popup after the first step of a flow has **⬅️ Back** (Hinglish label: Wapas) just before Exit, so the user can step back without typing (see the table above).
+- **A list the user must pick from is never shown only above the popup.** A popup can hide the text written just before it. Send the numbered list (campaigns, ad groups, products, rows) as its own message with `SendUserMessage` first, then open the popup in the next call. If `SendUserMessage` is missing, end the turn on the list and ask in plain text with numbered choices instead of a popup.
 
 **Buttons, not typing.** Every choice is a clickable button: use `AskUserQuestion`. When a page or artifact is built, put real buttons on it that send the choice back to the chat. Never end a reply with "type yes to apply". The approval buttons below are shown after every list of changes, in the user's language:
 
@@ -414,6 +432,22 @@ Every report table the user receives (warehouse-wise stock, current qty, organic
 - **Light and dark mode** both readable; works on a phone width (horizontal scroll for wide tables).
 - **Buttons at the bottom** that send the next step back to the chat (6l), e.g. "📋 Restock list banao", "🔻 Low-stock products ke ads dekho".
 Under the screen, write only 3–5 short lines in chat: what it means and what to do. If no visual tool is in the session, fall back to the 6a markdown table with the same date line on top.
+
+## 6p. Scope picker: which campaign (before every action skill)
+
+Every skill that reviews or changes ads (`full-audit`, `advraja-cut-waste`, `advraja-fix-bids`, `placement-optimizer`, `advraja-grow-sales`, `advraja-budget-optimizer`, `exact-graduation`, `structure-cleanup`) runs this step first (`competitor-targeting` asks for a product instead, and `launch-campaign` for a product to launch), before any big data pull and before the target ACoS question. **Claude never picks the campaign itself**: not the top spender, not "the two that matter", and a closed popup or silence is not a choice.
+
+**Skip it** when the user already named the scope in their own words (a campaign name or number, a product or ASIN, an ad group, "poora account", "sab campaigns"), or when the skill was opened from a card or result that is about one campaign. Then say the scope in one line at the top and go on.
+
+1. **Count the campaigns.** One call to `amazon_ads_db_campaign_performance` (`order_by=spend`, `limit` 200, standard window) for the chosen account, plus the enabled campaigns with no row from `amazon_ads_db_list_campaigns` ("new, no data yet"). Keep this list; the skill reuses it, so it is never read twice.
+2. **Popup A, scope** (one question): "Kis par kaam karein?" / "What should I work on?" with ⭐ Poora account ([N] active campaigns) · 🎯 Ek campaign chunta hoon · ⬅️ Back · 🚪 Exit. N comes from step 1. With only 1 active campaign, skip the popup and say which one.
+3. **If one campaign:** first send the numbered list as its own message (`SendUserMessage`): every active campaign, biggest spend first, one short line each: number, name cut to about 30 characters, spend, orders and the ACoS badge (`🟢 24.1%`). Up to 30 lines in one message; beyond that, the first 30 and "aur [n] campaigns, number ya naam likhein". Numbers stay fixed for the rest of the chat.
+4. **Popup B, which campaign** (picker shape from 6b): "Kaunsa campaign? (upar ki list se number ya naam likhein)" / "Which campaign? (type a number or name from the list)" with the 2 biggest spenders as buttons (short name, spend and ACoS in the description) · ➡️ Agle campaigns · ⬅️ Back. Next page shows the next 2 buttons; the list message is not sent again. No ⭐ mark: the choice is the user's.
+5. **Read the answer exactly.** A button, a typed number ("7") or a typed name picks that one campaign; several numbers ("2, 5") pick those. A typed name that matches more than one campaign → show only the matches as buttons and ask again; never guess. Anything else the user types (a new request, "menu", "switch account") is handled as the new request.
+6. **Optional ad group step** (only `full-audit`, `advraja-fix-bids` and `advraja-cut-waste`, and only when the chosen campaign has more than 3 ad groups that spent at least 2% of its spend): same pattern, list message first, then ⭐ Poora campaign · the biggest ad group · ➡️ Agle ad groups · ⬅️ Back.
+7. **Then** settle the target ACoS (6c: from the account's data if possible, one popup only if it truly cannot be known), and run the skill with `campaign_id` (and `ad_group_id`) passed to every data call. The headline says the scope ("Sirf campaign: Black Anklet – Exact").
+
+Order of a full flow from the menu: Main menu → Goal (ACoS or sales) → How → **Scope (this section)** → Target ACoS (only if needed) → result. Every click gets an answer in the same turn: the next popup of this order, or a visible result. Never end a turn silently after a click, and never ask a step that the user's own words already answered.
 
 ## 6i. Before the first write in a chat
 

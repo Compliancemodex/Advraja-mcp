@@ -1,6 +1,6 @@
 ---
 name: getting-started
-description: Start menu for Advraja on Claude. Greets the user, says in simple words what Advraja does for them, picks the account when several are linked, then offers common tasks as popups (audit, lower ACoS, grow sales, create a campaign, stock and organic-sales reports, find competitor brand keywords, support, exit) and keeps the conversation going with related next questions. Also turns vague, short or Hinglish requests ("acos zyada h kya karu", "ads theek karo") into one clear task. Use when the user is new, says hi, "menu", "kya kar sakte ho", asks how to start, or sends a request too vague to act on.
+description: Start menu for Advraja on Claude, and the FIRST skill to run in any new chat about Amazon Ads or Advraja. Greets the user, says what Advraja does, picks the account when several are linked, then offers tasks as popups (audit, lower ACoS, grow sales, create a campaign, stock and organic-sales reports, competitor keywords, support, exit) and keeps the conversation going. Also turns vague, short or Hinglish requests ("acos zyada h kya karu", "ads theek karo") into one clear task. Use at the start of a chat whenever the user says hi, hello, namaste, start, menu, "getting started", "kya kar sakte ho", mentions Advraja or their Amazon ads account, or sends a short or vague ads request; also when they type "menu" later or pick "Choose something else".
 ---
 
 # Advraja start menu
@@ -10,7 +10,8 @@ Follow `advraja-core` for setup, defaults, approval and reply style. Cards, popu
 **Language.** The default language is English: greet, show the menu and label every button in English unless the user's typed message is in Hinglish or Hindi ("hi" or "menu" alone counts as English). Every quoted sample line, button label and message in this skill is an example of tone and is often Hinglish. Write the same idea in the language of the user's latest typed message and follow `advraja-core` 6n: an English user gets no Hindi or Hinglish words at all.
 
 ## When to use
-- First message about Advraja, a greeting, "menu", "start kaise karu", "kya kya kar sakte ho".
+- **The first Advraja message of every chat**, whatever it says ("hi", "hello", "namaste", "start", "getting started", "menu", "Advraja", "mera account", one word or an emoji), unless it already names one clear task. This is the default entry point: when in doubt at the start of a chat, run this skill.
+- A greeting, "menu", "start kaise karu", "kya kya kar sakte ho" at any point later.
 - A request that does not say what to do: "ads dekh lo", "kuch improve karo", "acos zyada h".
 - The user comes back from another skill with 🔀 Choose something else.
 
@@ -24,7 +25,7 @@ Follow `advraja-core` for setup, defaults, approval and reply style. Cards, popu
 - 📈 Jo search terms bik rahe hain unse sales badhane ke mauke dikhata hai
 - 🔒 Har badlav pehle aapko dikhta hai aur aapki haan ke baad hi hota hai; zyada-tar badlav undo ho sakte hain (bid aur budget par kuch din ka lock lag sakta hai)
 - ⏱️ Poore account ka haal minutes mein, saaf bhasha mein
-Those lines are examples of tone; write the same ideas in the user's language. No numbers about the user's account yet, and no promise of results.
+Those lines are examples of tone; write the same ideas in the user's language. No numbers about the user's account yet, and no promise of results. Send the greeting with `SendUserMessage` (its own message), so the popups that follow cannot hide it.
 
 **Step 2. Connection and account.** Run the setup from `advraja-core` section 1.
 - If the Advraja tools are not there at all, say in plain words that the Advraja connection is not switched on yet: open the app's list of connectors, find Advraja and connect it, then say "menu" again. Do nothing else.
@@ -47,11 +48,13 @@ Above the popup, in the chat text, add the compact support line with the real Wh
 3. ⬅️ Back (page 2) · 🚪 Exit.
 After a report, the follow-up popup stays in the same thread (6h): from stock → ⭐ restock list (which ASIN, which warehouse, how many) · ads on low-stock products (`stock-listing-guard`); from organic → ⭐ products where bids can be cut safely (high organic share, high ACoS) · products that live on ads; then 🔀 Choose something else · 🚪 Exit.
 
-**Step 4. Go into the topic, then keep the thread going.** After the user picks, ask the next related question only if you really need it, as a popup with 2–3 real choices plus 🚪 Exit / kuch aur:
-- 📉 ACoS kam karna hai → "ACoS kaise kam karein?" 💸 Faltu kharcha band karo (search terms, keywords) · 🔧 Bids theek karo · 📍 Placement dekho.
-- 📈 Sales badhani hai → "Sales kahan se badhayein?" 🌱 Jo bik raha hai usse naye keywords · 💰 Jo campaigns budget se rukte hain · 🎯 Achhe keywords ko exact mein daalo.
-- 🔍 Audit → `full-audit` asks its own scope question (whole account or one campaign) and, for one campaign, shows the campaigns as buttons so the user picks it; Claude never picks the campaign itself.
-- 📊 ACoS kam ya sales zyada → one popup first: "ACoS kam karna hai" or "Sales badhani hai", then the matching question below.
+**Step 4. Go into the topic, then keep the thread going.** Every popup here uses the fixed four-slot shapes of `advraja-core` 6b (a later popup = 2 real choices + ⬅️ Back + 🚪 Exit), and asks one question only. A third choice is named inside the question text, never dropped.
+- 📊 ACoS kam ya sales zyada → **Popup 1 (goal):** "Kya chahiye?" 📉 ACoS kam karna hai · 📈 Sales badhani hai · ⬅️ Back · 🚪 Exit. Then the matching popup below.
+- 📉 ACoS kam karna hai → **Popup 2 (how):** "ACoS kaise kam karein? (Placement / Top of Search ke liye 'placement' likhein)" ⭐ 💸 Faltu kharcha band karo · 🔧 Bids theek karo · ⬅️ Back · 🚪 Exit. → `advraja-cut-waste`, `advraja-fix-bids`, or typed "placement" → `placement-optimizer`.
+- 📈 Sales badhani hai → **Popup 2 (how):** "Sales kahan se badhayein? (Achhe keywords exact mein daalne ke liye 'exact' likhein)" ⭐ 🌱 Jo bik raha hai usse naye keywords · 💰 Budget se rukne wale campaigns · ⬅️ Back · 🚪 Exit. → `advraja-grow-sales`, `advraja-budget-optimizer`, or typed "exact" → `exact-graduation`.
+- 🔍 Audit → `full-audit`.
+- **Then, for every one of these (audit, waste, bids, placement, grow, budget, exact): the scope picker of `advraja-core` 6p comes next, inside the chosen skill, before any big data pull:** Popup A "Poora account ([N] campaigns) ya ek campaign?", and for one campaign the numbered campaign list as its own message, then Popup B with campaign buttons + Next + Back. Claude never picks the campaign itself. Skip it only when the user already named the campaign, product or "poora account".
+- Load the chosen skill with the Skill tool right after the user's click, and run its first step (usually the scope picker) in the same turn, so a popup always follows a click. Never end a turn after loading a skill without either showing a result or asking its next popup.
 - 🆕 Naya campaign → `launch-campaign` asks which product.
 - ⚙️ Auto rules → `advraja-rules` asks which rule to set up.
 - 🕵️ Competitor / brand keywords → `competitor-targeting` asks which product or category.
@@ -80,7 +83,7 @@ Common mappings:
 - "sab check karo", "audit" → `full-audit`
 - "is hafte kya karu" → `advraja-account-review`
 
-If one guess is clearly most likely, state it in one line and start ("Main samajh raha hoon aap ACoS kam karna chahte ho, pehle wasted spend dekhta hoon"). Ask a question only when two goals are equally likely, and then ask just one, as a popup with 2–3 short options plus Exit.
+If one guess is clearly most likely, state it in one line and start ("Main samajh raha hoon aap ACoS kam karna chahte ho, pehle wasted spend dekhta hoon"); the chosen skill then asks its scope (`advraja-core` 6p) unless the user already named a campaign or "poora account". Ask a goal question only when two goals are equally likely, and then ask just one, as a popup in the four-slot shape (2 choices + Back + Exit, or 3 choices + Exit on the first popup of the chat).
 
 If the user wants a reusable prompt for their team, write it as a short block they can copy:
 "Mera Advraja account [name], pichhle [30] din, target ACoS [x]%. [Task]. Sirf [campaign/product] dekho. [Brand keywords] mat chhoona. Changes pehle mujhe dikhana."
@@ -89,4 +92,8 @@ If the user wants a reusable prompt for their team, write it as a short block th
 
 User: "bhai mera acos bahut zyada h"
 
-Good reply: "Samajh gaya, pehle dekhta hoon paisa kahan bina sale ke ja raha hai. Pichhle 30 din, target ACoS 30% maan raha hoon." Then the cut-waste cards, then the approval popup, then the next related question (bids, placements) with Exit.
+Good reply: "Samajh gaya, pehle dekhta hoon paisa kahan bina sale ke ja raha hai." Then the scope popup ("Poora account (26 campaigns) ya ek campaign?"). If "ek campaign": the numbered campaign list as its own message, then the campaign picker popup. Then the cut-waste cards for that scope, the approval popup, the result card, and the next related question (bids, placements) with Back and Exit.
+
+User: "hi"
+
+Good reply: the greeting (own message), the account popup if several accounts are linked, then main menu page 1. Never answer "hi" with plain text and no menu.

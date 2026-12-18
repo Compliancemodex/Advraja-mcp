@@ -26,6 +26,8 @@ Average order value: use the account's own (sales ÷ orders over the window). If
 
 ## Steps
 
+**Step 0. Scope: which campaign (always first).** Run the scope picker of `advraja-core` 6p before any big data pull and before the target ACoS question: Popup A "Poora account ([N] campaigns) ya ek campaign?" (⭐ Poora account · 🎯 Ek campaign chunta hoon · ⬅️ Back · 🚪 Exit); for one campaign, the numbered campaign list as its own message, then Popup B with campaign buttons + ➡️ Next + ⬅️ Back. Never pick the campaign yourself. Skip it only when the user already named a campaign, product, ad group or "poora account". With one campaign chosen, pass its `campaign_id` (and `ad_group_id` if chosen) to every data call below, and say the scope in the headline.
+
 1. **Wasted search terms:** `amazon_ads_db_search_term_performance` with `winners_only=false`, `min_clicks=10`, `order_by=spend`, `limit=200`, the default window, and the user's `target_acos_pct`.
 2. **Check before negating each term (first item, before anything is shown to the user):**
    - **Fit check: does the search fit the product?** Zero orders alone is not a reason to negate. Judge each term against what the product actually is: its type, size, variant, material and price range. Take the product from the ad group's product (`amazon_ads_list_ad_group_contents`) or the campaign name, and use the tool's `irrelevant_term` flag when the row has it.

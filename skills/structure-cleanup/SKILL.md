@@ -11,6 +11,8 @@ Follow `advraja-core` for setup, defaults, safety limits, approval and reply sty
 
 ## Checks
 
+**Step 0. Scope: which campaign (always first).** Run the scope picker of `advraja-core` 6p before any big data pull: Popup A "Poora account ([N] campaigns) ya ek campaign?" (⭐ Poora account · 🎯 Ek campaign chunta hoon · ⬅️ Back · 🚪 Exit); for one campaign, the numbered campaign list as its own message, then Popup B with campaign buttons + ➡️ Next + ⬅️ Back. Never pick the campaign yourself. Skip it only when the user already named a campaign or "poora account". Checks that compare campaigns (the same keyword in several campaigns, auto vs manual negatives) still look at the other campaigns of the account, but report only what touches the chosen one.
+
 **Data limits:** `amazon_ads_db_list_negative_keywords` returns at most about 200 rows. Call it per campaign (`campaign_id`) for the active campaigns instead of once for the whole account. Negatives that belong to archived or deleted campaigns are harmless — ignore them.
 
 
