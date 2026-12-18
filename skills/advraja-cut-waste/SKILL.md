@@ -16,6 +16,7 @@ Follow `advraja-core` for setup, defaults, safety limits, approval and reply sty
 | Negate a search term | 0 orders for that query **across the whole account** (`account_purchases = 0`) **and** clicks ≥ the tool's `min_clicks_for_negative` (about 2 ÷ account CVR; if missing, 15). Follow the tool's `suggested_action` when it gives one. |
 | Already-exact loser | If the query is the triggering keyword's own exact match, never negate it — bid down or pause that keyword instead |
 | Converts elsewhere | `account_purchases > 0` or `suggested_action = monitor_converts_elsewhere` → never negate account-wide; pause or bid down only in the losing campaign |
+| Fits the product, 0 orders | The search is for what this product is (same type, size, variant, price range) but has not sold yet → bid down or watchlist, **not** a negative. Negate only when the search clearly does not fit the product (see the fit check in step 2) |
 | Bid down instead of negate | Has orders, but ACoS > 2 × target ACoS |
 | Pause a keyword / target | ≥ 20 clicks, 0 orders over **60 days** (use a 60-day window for this rule only), already bid down once |
 | Dead product ads | Advertised ASIN with ≥ ₹2,000 (or local equivalent) spend and 0 orders in 60 days |
@@ -27,6 +28,11 @@ Average order value: use the account's own (sales ÷ orders over the window). If
 
 1. **Wasted search terms:** `amazon_ads_db_search_term_performance` with `winners_only=false`, `min_clicks=10`, `order_by=spend`, `limit=200`, the default window, and the user's `target_acos_pct`.
 2. **Check before negating each term (first item, before anything is shown to the user):**
+   - **Fit check: does the search fit the product?** Zero orders alone is not a reason to negate. Judge each term against what the product actually is: its type, size, variant, material and price range. Take the product from the ad group's product (`amazon_ads_list_ad_group_contents`) or the campaign name, and use the tool's `irrelevant_term` flag when the row has it.
+     - Clear mismatch (shopper wants something this product is not: another product type, size, gender, material, or a far cheaper or costlier item) → negative, as below.
+     - Fits the product but has not sold yet → bid down (with `advraja-fix-bids` maths) or move it to a short "Watchlist" with its spend. Never a negative.
+     - Unsure → "Manually check karo" list, never a negative.
+     Put a short "Kyun" reason next to each negative in the approval list ("cotton search, product silver hai"), so the user sees the fit judgement.
    - Is it already a negative? Check each candidate with `amazon_ads_db_list_negative_keywords` using `keyword_text_contains` and the campaign. Never read the whole list for this, because the tool cuts a list at its row limit (a campaign with many negatives can hold more than 300), and a term missing from a cut list may still exist. The search also returns longer terms that merely contain the text, so compare the words exactly: only a row with the same words counts, or a phrase negative whose words are all inside the term (a phrase negative covers every search that contains it). A longer different term does not block the candidate. A term that is already a negative (any match type, ad group or campaign level) is dropped from the proposal and counted as "pehle se blocked".
    - Did the same query convert in another campaign or ad group? (Search it with `query_contains`.) If yes, do not negate it account-wide; negate only where it fails, or skip it.
    - Is it the user's **own** brand term, or a close match to the product's main keyword? Skip it and mention it as "check manually". A **competitor** brand term with 0 orders and enough clicks can be negated like any other waste; ask the user if unsure whose brand it is.
@@ -50,7 +56,7 @@ Search-term rows have no ASIN, so "Kahan" shows the triggering keyword and a sho
 
 Campaign → ad group, and clicks, are shown in the approval list before applying, not in this list.
 
-Then separate short lists: "Bid kam karo" (from step 3–4), "Product ads band karo" (step 5), "Manually check karo" (brand terms, mixed results).
+Then separate short lists: "Bid kam karo" (from step 3–4, plus terms that fit the product but have not sold yet), "Product ads band karo" (step 5), "Manually check karo" (brand terms, mixed results, unsure fit), and "Watchlist" (fits the product, not enough reason to act yet; no action, shown only for information).
 
 Savings estimate = spend in the window on that item, scaled to 30 days. Say it is an estimate.
 
@@ -68,3 +74,4 @@ End with the approval popup (`advraja-core` 6b). Question: "N changes ready hain
 - Negate a term that brings orders somewhere in the account without saying so.
 - Negate the product's own main keyword or the user's own brand name.
 - Act on terms with less than 10 clicks.
+- Negate a term only because it has 0 orders, when it fits the product (same type, size, variant, price range). That is a bid or watchlist decision.

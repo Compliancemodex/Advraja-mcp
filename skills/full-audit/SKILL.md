@@ -20,13 +20,29 @@ If the user did not name a campaign or product, ask which one to audit before pu
 5. **Ad groups.** After a campaign is chosen, show its ad groups as numbered cards, 5 per page, biggest spend first (`amazon_ads_db_adgroup_performance` with a `limit` of at least 100, and `amazon_ads_list_ad_group_contents` for the product and keyword counts). Cards only for ad groups that spent at least 2% of the campaign's spend; fold the rest into one closing line ("aur [n] chhote ad groups, ₹[x] kul") and the paused ones into another. A campaign with 80 ad groups should still be only a few pages (the card count follows the 2% rule), never 18, then ask with a popup: ⭐ Whole campaign · up to 2 ad groups as their own buttons (short name, spend in the description) · ➡️ Next page, and say "Or type any ad group number or name". As for campaigns, never pick an ad group yourself. A typed number or name audits that ad group only (`advraja-core` 4a, ad-group commands). If the ad groups' spend does not add up to the campaign's spend, say what share is not in any ad group.
 6. A single-campaign audit runs the sections below for that campaign only (pass its `campaign_id`) and says so at the top.
 
+## Objective (no extra question)
+Read the objective from the user's own words; never add a popup or a question for it. Say it in the one-line defaults at the top, so the user can change it by typing.
+- **Defend efficiency** ("acos kam karo", "profit bachao", "kharcha kam"): weight wasted spend and bid cuts; scale only the cleanest winners; growth section short.
+- **Scale revenue** ("sales badhao", "scale karna h", "grow"): weight harvest, capped winners and bid raises; negate only the clearest mismatches, so auto and broad keep finding new searches.
+- **Recover from a drop** ("sales gir gayi", "orders kam"): run `advraja-sales-drop` rules first; the usual cause is a recent change, a stock-out or late data, so propose few new changes until the cause is clear.
+- **Full audit** (default, or "audit", "sab check karo"): run every section with equal weight.
+The objective changes only which items rank higher in the Top 10. It never removes a section and never adds a step to the scope popups in Step 0.
+
 ## Window
 Default last 30 days ending 3 days ago for the picture of now. Add the previous 30 days only as a trend, and only after the check in `advraja-core` 4a (same campaigns in both windows; paused-now campaigns shown as their own line, "ab band"). Never present a trend made by subtracting a short window from a long one. Say the window at the top.
 
 ## Sections (run each, using the rules of the named skill, but do not apply anything)
 
 1. **Account snapshot** — spend, sales, orders, ACoS, ROAS, CPC, CVR for the running campaigns, with the paused-now campaigns' spend on a separate line, and a trend only if it passes the check above (`amazon_ads_db_campaign_performance`).
-2. **Product-level view** — which ASINs make money from ads, which only spend (`product-level-view` rules).
+2. **Product-level view and Product Map** — which ASINs make money from ads, which only spend (`product-level-view` rules). Then build the **Product Map**: one row per product that carries meaningful spend or sales (fold the rest into one line), with what it is (a few words from the title or campaign name; "naam nahi mila" if missing, never a guess), ad sales, ACoS, TACoS (`amazon_organic_vs_ad_sales`), days of stock cover (`amazon_fba_db_asin_fc_quantity`) and one posture:
+   - `scale`: ACoS at or under target, healthy stock (🟢), room to grow.
+   - `defend`: a main seller near target; protect its rank, change gently.
+   - `hold`: 🔴 stock cover or 0 sellable units; no more traffic until stock comes.
+   - `fix-listing`: clicks come but conversion is far below the account's; the fix is the listing, price or reviews, outside ads.
+   - `wind-down`: spends with few or no sales over 60 days and no reason to keep it.
+   - `seed`: new product (younger than 14 days of ads, or too little data); small bids, judge later.
+   If stock or organic data is not synced, write "—" in that column and decide the posture from ads data alone; say so in one line.
+   **Every later section must agree with the posture.** Never propose a budget raise, bid raise or new keyword for a `hold`, `fix-listing` or `wind-down` product; when big waste sits on such a product, say that stock or the listing is the real fix. A `seed` product gets no negatives or pauses on thin data. Never propose a pause for a product the user marked protected (🛡️), whatever its posture.
 3. **Wasted spend** — zero-sale terms, loss-making keywords/targets, dead products (`advraja-cut-waste`).
 4. **Growth** — harvestable search terms (`advraja-grow-sales`), capped winners (`advraja-budget-optimizer`), search-volume gaps (`search-opportunity`, if Brand Analytics data exists).
 5. **Bids** — keywords far from ideal bid (`advraja-fix-bids`).
@@ -39,7 +55,8 @@ Default last 30 days ending 3 days ago for the picture of now. Add the previous 
 Build the report as a document the owner can keep and share (a doc artifact if available; otherwise in the reply). Lists of keywords, search terms, campaigns and products are cards (`advraja-core` 6k).
 
 1. **Summary (top, ½ page):** 3–5 lines in plain language. "Aapka account mahine ka ₹X kharch karke ₹Y sale laata hai (ACoS Z%). ₹A/mahina bina sale ke ja raha hai. ₹B ki extra sale ka mauka hai."
-2. **Score per section:** Achha / Theek / Dhyan do, with one reason each.
+2. **Product Map:** the table from section 2, as cards if it has more than 5 products (`advraja-core` 6k), with the posture of each product.
+2b. **Score per section:** Achha / Theek / Dhyan do, with one reason each.
 3. **Top 10 actions** ranked by monthly money impact:
 
 | # | Action | Product | Keyword / campaign | ₹ impact/mahina | Effort | Skill |

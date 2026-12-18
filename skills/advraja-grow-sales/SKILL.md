@@ -27,6 +27,7 @@ Follow `advraja-core` for setup, defaults, safety limits, approval and reply sty
 3. **Where to place it:** the keyword goes on the product that actually sold. Use the tool's `sample_campaign` / ad group. Prefer an existing manual exact campaign for that product (find it with `amazon_ads_db_list_campaigns`, `include_ad_groups=true`). If none exists, propose creating one exact ad group in a manual campaign for that product, and say so clearly (creation rules in `launch-campaign`).
 4. **ASIN-shaped queries (B0…)** → product target with `ASIN_SAME_AS` via `amazon_ads_apply_create_target`. Never a keyword.
 5. **Avoid cannibalising:** after adding a term as exact in a manual campaign, propose adding it as `NEGATIVE_EXACT` in the auto or broad ad group where it was found, so the two do not bid against each other. Mark this as optional and explain it in one line.
+5b. **Stock check before adding traffic:** for each product that would get a new keyword or target, read its FBA stock and days of cover with `amazon_fba_db_asin_fc_quantity` (one call for all these ASINs; rules in `advraja-core` 4a, FBA stock). A product with 🔴 cover (under 7 days) or 0 sellable units does not get new keywords this round: move its rows to a short "Stock aane ke baad" line with the stock date, and point to `stock-listing-guard`. 🟡 cover: keep the row but say it in its "Kyun". If the ledger is not synced for the account, or the product may sell FBM, do not block anything: say so in one line under the table.
 6. Optional bid check for the top 10: `amazon_ads_get_bid_recommendations` for the target ad group; use the lower of Amazon's suggestion and break-even CPC.
 
 ## Output
@@ -52,3 +53,4 @@ End with the approval popup (`advraja-core` 6b). Question: "N naye keywords read
 - Harvest terms with `harvest_ok=false`, or with one lucky order.
 - Put a keyword on a product other than the one that sold.
 - Set a bid above break-even CPC.
+- Add keywords for a product with 🔴 stock cover or 0 sellable FBA units.

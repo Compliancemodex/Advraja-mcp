@@ -38,6 +38,7 @@ Never raise a bid above break-even CPC. Never set a bid below the marketplace mi
 2. Product targets: `amazon_ads_db_target_performance`, same window.
 3. Current bids and IDs: from the performance rows; if a bid is missing, use `amazon_ads_list_ad_group_contents` for that ad group.
 4. Apply the rules. Skip branded keywords unless the user includes them.
+4b. **Stock check before any raise:** for the products behind the "Bid badhao" rows, read FBA stock and days of cover with `amazon_fba_db_asin_fc_quantity` (one call; rules in `advraja-core` 4a, FBA stock). Never raise a bid for a product with 🔴 cover (under 7 days) or 0 sellable units: move the row out of "Bid badhao" into one line "Stock kam hai, bid nahi badhaya" with the stock date, and point to `stock-listing-guard`. Bid cuts are not blocked by low stock. If the ledger is not synced, or the product may sell FBM, do not block: say so in one line under the table.
 5. Optional sanity check on the 10 biggest raises: `amazon_ads_get_bid_recommendations`. If Amazon's range is far below your new bid, use the lower value.
 6. If many keywords in one campaign need the same direction, mention that placement settings or bidding strategy may be the real cause and offer `placement-optimizer`.
 
