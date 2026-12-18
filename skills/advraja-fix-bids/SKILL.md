@@ -36,6 +36,8 @@ Never raise a bid above break-even CPC. Never set a bid below the marketplace mi
 
 **Step 0. Scope: which campaign (always first).** Run the scope picker of `advraja-core` 6p before any big data pull and before the target ACoS question: Popup A "Poora account ([N] campaigns) ya ek campaign?" (⭐ Poora account · 🎯 Ek campaign chunta hoon · ⬅️ Back · 🚪 Exit); for one campaign, the numbered campaign list as its own message, then Popup B with campaign buttons + ➡️ Next + ⬅️ Back. Never pick the campaign yourself. Skip it only when the user already named a campaign, product, ad group or "poora account". With one campaign chosen, pass its `campaign_id` (and `ad_group_id` if chosen) to every data call below, and say the scope in the headline.
 
+**Scaling ladder (`advraja-core` 6q).** Bid raises are step 2: before raising a winner's bid, check that its campaign is not budget-capped (if it is, propose the budget raise from `advraja-budget-optimizer` first and hold the bid raise). Before reversing a recent bid cut, follow the recent-change rule in `advraja-core` 4a.
+
 1. Keywords: `amazon_ads_db_keyword_performance`, default window, `limit=500`.
 2. Product targets: `amazon_ads_db_target_performance`, same window.
 3. Current bids and IDs: from the performance rows; if a bid is missing, use `amazon_ads_list_ad_group_contents` for that ad group.

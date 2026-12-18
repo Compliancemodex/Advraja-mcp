@@ -85,8 +85,7 @@ Common mappings:
 
 If one guess is clearly most likely, state it in one line and start ("Main samajh raha hoon aap ACoS kam karna chahte ho, pehle wasted spend dekhta hoon"); the chosen skill then asks its scope (`advraja-core` 6p) unless the user already named a campaign or "poora account". Ask a goal question only when two goals are equally likely, and then ask just one, as a popup in the four-slot shape (2 choices + Back + Exit, or 3 choices + Exit on the first popup of the chat).
 
-If the user wants a reusable prompt for their team, write it as a short block they can copy:
-"Mera Advraja account [name], pichhle [30] din, target ACoS [x]%. [Task]. Sirf [campaign/product] dekho. [Brand keywords] mat chhoona. Changes pehle mujhe dikhana."
+If the user wants a prompt written, fixed or made reusable for their team, or says they don't know how to ask, load `advraja-prompt-builder` and follow it.
 
 ## Example
 

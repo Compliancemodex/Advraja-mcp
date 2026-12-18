@@ -34,6 +34,8 @@ Remember: a placement % raises the bid on **every** keyword in the campaign for 
 
 **Step 0. Scope: which campaign (always first).** Run the scope picker of `advraja-core` 6p before any big data pull and before the target ACoS question: Popup A "Poora account ([N] campaigns) ya ek campaign?" (⭐ Poora account · 🎯 Ek campaign chunta hoon · ⬅️ Back · 🚪 Exit); for one campaign, the numbered campaign list as its own message, then Popup B with campaign buttons + ➡️ Next + ⬅️ Back. Never pick the campaign yourself. Skip it only when the user already named a campaign, product, ad group or "poora account". With one campaign chosen, pass its `campaign_id` (and `ad_group_id` if chosen) to every data call below, and say the scope in the headline.
 
+**Scaling ladder (`advraja-core` 6q).** Raising a placement is step 3: propose it when one placement converts clearly better, instead of raising every bid; not while the campaign is budget-capped (budget first).
+
 1. `amazon_ads_db_placement_performance`, default window, `limit=300`.
 2. `amazon_ads_db_list_campaigns` for current placement % and bidding strategy.
 3. Per campaign, compare each placement's ACoS and CVR with the campaign and the target. Apply the rules.

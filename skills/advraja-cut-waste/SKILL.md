@@ -24,6 +24,13 @@ Follow `advraja-core` for setup, defaults, safety limits, approval and reply sty
 
 Average order value: use the account's own (sales ÷ orders over the window). If there are too few orders, ask the user for their price.
 
+## Goal changes how hard to cut
+
+Read the goal from the user's words or from the chat (as in `full-audit` "Objective"); never add a question for it.
+- **Lower ACoS / save money** (default): run every rule below.
+- **Grow sales / more orders** ("orders badhane hain", "scale", a higher target ACoS the user set for growth): cut only the clearest waste, meaning searches that clearly do not fit the product, and items far above target with enough data. Leave relevant zero-order terms and marginal keywords running in auto and broad ad groups, because they find new buyers; list them under "Watchlist" instead. Prefer a bid cut over a negative or a pause wherever the two save about the same.
+Say the mode in the headline ("Goal: zyada orders, isliye sirf saaf faltu kharcha kaata").
+
 ## Steps
 
 **Step 0. Scope: which campaign (always first).** Run the scope picker of `advraja-core` 6p before any big data pull and before the target ACoS question: Popup A "Poora account ([N] campaigns) ya ek campaign?" (⭐ Poora account · 🎯 Ek campaign chunta hoon · ⬅️ Back · 🚪 Exit); for one campaign, the numbered campaign list as its own message, then Popup B with campaign buttons + ➡️ Next + ⬅️ Back. Never pick the campaign yourself. Skip it only when the user already named a campaign, product, ad group or "poora account". With one campaign chosen, pass its `campaign_id` (and `ad_group_id` if chosen) to every data call below, and say the scope in the headline.

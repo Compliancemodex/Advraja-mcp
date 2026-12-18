@@ -1,10 +1,10 @@
 # Advraja for Claude
 
-Advraja gives Claude 29 ready-made skills for Amazon Sponsored Products ads: audits, wasted-spend cleanup, bid fixes, search-term harvesting, budget and placement checks, campaign launch help, standing rules, hour-of-day schedules (dayparting), anomaly alerts and weekly reviews.
+Advraja gives Claude 30 ready-made skills for Amazon Sponsored Products ads: audits, wasted-spend cleanup, bid fixes, search-term harvesting, budget and placement checks, campaign launch help, standing rules, hour-of-day schedules (dayparting), anomaly alerts and weekly reviews.
 
 ## What you get
 
-- Skills: step-by-step workflows such as full-audit, advraja-fix-bids, advraja-cut-waste, exact-graduation, lock-calendar and anomaly-alert. Begin with getting-started, which greets you, picks your account and shows a menu of common tasks.
+- Skills: step-by-step workflows such as full-audit, advraja-fix-bids, advraja-cut-waste, exact-graduation, lock-calendar and anomaly-alert. Begin with getting-started, which greets you, picks your account and shows a menu of common tasks. Not sure how to ask? advraja-prompt-builder turns a rough request into a clear prompt.
 - Connector: the Advraja connector, which lets Claude read your campaign reports and change the Amazon Ads profile you have linked.
 
 ## How to use it

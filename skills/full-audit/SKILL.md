@@ -29,7 +29,7 @@ Read the objective from the user's own words; never add a popup or a question fo
 The objective changes only which items rank higher in the Top 10. It never removes a section and never adds a step to the scope popups in Step 0.
 
 ## Window
-Default last 30 days ending 3 days ago for the picture of now. Add the previous 30 days only as a trend, and only after the check in `advraja-core` 4a (same campaigns in both windows; paused-now campaigns shown as their own line, "ab band"). Never present a trend made by subtracting a short window from a long one. Say the window at the top.
+Default last 30 days ending 3 days ago for the picture of now. If the campaign or account had many changes in the last 14 days (`advraja-core` 4a, recent-change rule), judge it on the days after the last big change, show the 30 days only as history, and never propose undoing a recent change without the reason from data that came after it. Add the previous 30 days only as a trend, and only after the check in `advraja-core` 4a (same campaigns in both windows; paused-now campaigns shown as their own line, "ab band"). Never present a trend made by subtracting a short window from a long one. Say the window at the top.
 
 ## Sections (run each, using the rules of the named skill, but do not apply anything)
 
@@ -44,7 +44,7 @@ Default last 30 days ending 3 days ago for the picture of now. Add the previous 
    If stock or organic data is not synced, write "—" in that column and decide the posture from ads data alone; say so in one line.
    **Every later section must agree with the posture.** Never propose a budget raise, bid raise or new keyword for a `hold`, `fix-listing` or `wind-down` product; when big waste sits on such a product, say that stock or the listing is the real fix. A `seed` product gets no negatives or pauses on thin data. Never propose a pause for a product the user marked protected (🛡️), whatever its posture.
 3. **Wasted spend** — zero-sale terms, loss-making keywords/targets, dead products (`advraja-cut-waste`).
-4. **Growth** — harvestable search terms (`advraja-grow-sales`), capped winners (`advraja-budget-optimizer`), search-volume gaps (`search-opportunity`, if Brand Analytics data exists).
+4. **Growth** — in the order of the scaling ladder (`advraja-core` 6q): capped winners first (`advraja-budget-optimizer`), then under-bid winners (`advraja-fix-bids`), then placement, then harvestable search terms (`advraja-grow-sales`) and search-volume gaps (`search-opportunity`, if Brand Analytics data exists). Say which step each winner is on.
 5. **Bids** — keywords far from ideal bid (`advraja-fix-bids`).
 6. **Placements and bidding strategy** (`placement-optimizer`).
 7. **Structure** — duplicates, keywords competing across campaigns, missing negatives, portfolio setup (`structure-cleanup`). If a campaign's structure looks like the problem rather than its product, give the rebuild advice from `launch-campaign` ("Rebuild instead of repair"): a new campaign for the same SKU, then a question about pausing the old one.

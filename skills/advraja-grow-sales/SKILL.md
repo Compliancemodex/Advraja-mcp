@@ -22,6 +22,8 @@ Follow `advraja-core` for setup, defaults, safety limits, approval and reply sty
 
 **Step 0. Scope: which campaign (always first).** Run the scope picker of `advraja-core` 6p before any big data pull and before the target ACoS question: Popup A "Poora account ([N] campaigns) ya ek campaign?" (⭐ Poora account · 🎯 Ek campaign chunta hoon · ⬅️ Back · 🚪 Exit); for one campaign, the numbered campaign list as its own message, then Popup B with campaign buttons + ➡️ Next + ⬅️ Back. Never pick the campaign yourself. Skip it only when the user already named a campaign, product, ad group or "poora account". With one campaign chosen, pass its `campaign_id` (and `ad_group_id` if chosen) to every data call below, and say the scope in the headline.
 
+**Scaling ladder (`advraja-core` 6q).** New keywords are step 4. If the product's best campaign is budget-capped or its proven keywords are under-bid, say so first and offer those steps (`advraja-budget-optimizer`, `advraja-fix-bids`), because new keywords in a capped campaign only share the same money.
+
 0. **If no row has `harvest_ok=true`** (common in young or low-volume accounts, because the tool wants 10+ clicks): say so honestly. Then offer, as a popup, a "relaxed harvest": terms with 1+ order, ACoS ≤ target, relevant to the product, not irrelevant (`irrelevant_term=false`), at a small bid (at or below break-even CPC) and a review date 7 days later. Run it only if the user picks it, and mark every such row "relaxed".
 1. `amazon_ads_db_search_term_performance` with `winners_only=true`, `min_purchases=2`, `order_by=sales`, `limit=200`, the default window and the user's `target_acos_pct`.
 2. Keep only rows with `harvest_ok=true` and not already targeted as exact.
