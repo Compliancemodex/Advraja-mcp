@@ -72,8 +72,7 @@ Then say it in plain words with the numbers ("Ye product aapke dusre campaign me
 - **One campaign per purpose, one ad group per product family.** A family is products that share the same search terms (same type, style, material). Keep 1 to 5 similar products in one ad group; a product with strong sales gets its own ad group, or its own campaign.
 - **Separate by match type:** auto (discover) → phrase/broad (reach) → exact (money). Never mix match types in one ad group.
 - **Flow terms upwards:** winning search terms from auto and broad go into exact; the same terms become negative exact in the auto and broad campaigns so the exact campaign wins the click.
-- **User's own name first:** if the user gives a name for a campaign (in the request, or by typing it when the plan is shown), use exactly that name, unchanged, and skip the naming rules below. Show the name in the plan, so the user can type a different one before the yes.
-- **Naming** (when the user gave no name and the account has no style): `[Product family] | SP | [Auto / Exact / Phrase / ASIN] | [month-year]`. Names must show product, type and date at a glance.
+- **Naming** (when the account has no style): `[Product family] | SP | [Auto / Exact / Phrase / ASIN] | [month-year]`. Names must show product, type and date at a glance.
 - **Budgets:** start with about 30% auto, 35% exact, 20% phrase/broad, 15% product targeting for a launch; for an existing winner, put most of the budget in exact.
 - **Bids:** from break-even CPC (see Steps), never above it, never below the marketplace minimum. Keep ad group default bids realistic (not 1.00 when the account's CPC is 6).
 - **Placements:** leave at 0% at launch.
@@ -117,7 +116,7 @@ Hard rules:
 | `[SKU] - SP - Phrase/Broad` | MANUAL, PHRASE + BROAD | 20% | Reach and discovery |
 | `[SKU] - SP - ASIN` | MANUAL, product targets | 15% | Competitor pages (see `competitor-targeting`) |
 
-Naming: a name the user gives is used exactly as typed; otherwise keep the user's existing naming style if their account has one (check `amazon_ads_db_list_campaigns`). Bidding strategy: dynamic down only (`LEGACY_FOR_SALES`). Placements: leave at 0% at launch unless the user asks.
+Naming: keep the user's existing naming style if their account has one (check `amazon_ads_db_list_campaigns`). Bidding strategy: dynamic down only (`LEGACY_FOR_SALES`). Placements: leave at 0% at launch unless the user asks.
 
 ## Steps
 1. Check the product isn't already advertised: `amazon_ads_db_advertised_product_performance` with `asin`. Follow "Check every product first, and keep asking until each one is settled" above before building the plan.
