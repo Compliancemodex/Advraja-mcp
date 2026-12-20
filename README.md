@@ -25,5 +25,3 @@ Advraja can change live ads on your Amazon account. That includes creating campa
 ## Safety
 
 Skills read data until you confirm a list of changes. Sponsored Brands and Sponsored Display are not supported yet. Your reports are read through the Advraja connector under its privacy policy.
-
-**Reports:** the full-audit skill can turn a finished audit into a PDF you can download or send to a client. It uses only the audit already shown in the chat and does not pull new data or change any ads.
