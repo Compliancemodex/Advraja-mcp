@@ -91,6 +91,12 @@ Make the PDF when the user picks 📄 in the Next steps popup, or types "pdf", "
 - For an agency or client copy (the user says "client"), keep the wording plain and non-technical as in `client-report`, but leave every number unchanged.
 - File name: `Advraja Audit - [account] - [YYYY-MM-DD].pdf`, using only letters, digits, spaces, `-` and `_`.
 
+**Missing or late data.** The PDF says plainly what it does not hold, so a reader never takes a gap for a mistake.
+- Page 1 carries a small box "Data not in this report" (Hinglish: "Is report mein ye data nahi hai") listing each source that was not synced or returned no rows in this audit (FBA stock, organic sales / TACoS, SQP or Brand Analytics), each with one line on why, and the date each source runs to where it is behind (for example "stock 16 Dec tak ka, live nahi"). When everything was there, leave the box out.
+- A column with no data shows "—" with a footnote under its table; never 0 and never a guess.
+- A section that had no data at all keeps its heading and gets one line with the reason instead of an empty table or empty boxes.
+- If the ads data itself was missing for the chosen scope and window, there is no audit and no PDF: say so in chat as `advraja-core` says, and never send an empty or half-filled PDF.
+
 **Check before sending.** Render every page to an image and look at it: no cut boxes, no black boxes in place of ₹, no text running out of its box or off the page, totals that match the report. Fix and render again before sending.
 
 ## After the report
