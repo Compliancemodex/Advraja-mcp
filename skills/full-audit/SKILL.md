@@ -63,9 +63,35 @@ Build the report as a document the owner can keep and share (a doc artifact if a
 
 4. **Section details** — short, each with its own table, the maths, and what was left alone and why.
 5. **Stock and organic** — total vs ad vs organic sales and TACoS (`amazon_organic_vs_ad_sales`) and FBA stock with days of cover (`amazon_fba_db_asin_fc_quantity`), per `advraja-core` 4a; if either is not synced, say so in one line. **What Advraja cannot see** — listing quality, price, reviews, Buy Box. Mention if the data hints at them.
-6. **Next steps — the user chooses, never Claude.** The Top 10 table above is numbered, and every action in it is a candidate. Never pick two or three actions or campaigns on the user's behalf and offer only those. Ask with a popup (`advraja-core` 6b): ✅ All 10 actions (say the total money effect) · ☑️ Let me pick (then a multi-select popup that lists the actions by number, short name and money effect, in groups of 4 with a Next page button; a typed list such as "1, 3, 5" also works) · ⏸️ Report only · ⬅️ Back. Exit stays available by typing "exit". If the user already typed numbers or a campaign name, skip the popup and use them. If the Top 10 table has fewer than 4 rows, list them all in the popup instead.
+6. **Next steps — the user chooses, never Claude.** The Top 10 table above is numbered, and every action in it is a candidate. Never pick two or three actions or campaigns on the user's behalf and offer only those. Ask with a popup (`advraja-core` 6b): ✅ All 10 actions (say the total money effect) · ☑️ Let me pick (then a multi-select popup that lists the actions by number, short name and money effect, in groups of 4 with a Next page button; a typed list such as "1, 3, 5" also works) · 📄 Report only, as a PDF (no changes; builds the PDF below) · ⬅️ Back. Exit stays available by typing "exit". If the user already typed numbers or a campaign name, skip the popup and use them. If the Top 10 table has fewer than 4 rows, list them all in the popup instead.
 
 Every recommendation must name a product and a keyword or campaign. No generic tips ("optimize your listings") without data.
+
+## PDF report (when the user wants one)
+
+Make the PDF when the user picks 📄 in the Next steps popup, or types "pdf", "download", "report bhejo", "client ko bhejna", "print" or similar at any point after the report. Never make it unasked, and never ask about it before the report is done. Make it from the audit already in this chat: never pull the data again, and every number in the PDF must match the report the user saw.
+
+**How to build it.** Load the `pdf` skill and build a real text PDF in code (reportlab), A4 portrait. Never a screenshot or an image of a page: the text must be selectable and searchable. Send it with `SendUserFile` and say in one line what it holds. If this app cannot run code or send files, put the report in a doc artifact instead and tell the user to download it as PDF from there.
+
+**Order of pages.**
+1. **Cover summary (page 1):** account name, audit scope (whole account or the campaigns or ad groups chosen), window, generation date; the health score out of 10 with one line on how it was worked out; a strip of 6 KPI tiles (spend, sales, ACoS, ROAS, CVR, orders) with badge colours; the 3–5 line summary.
+2. **Product Map** with each product's posture.
+3. **Score per section** (Achha / Theek / Dhyan do, one reason each).
+4. **Top 10 actions** with ₹ impact/mahina, total at the bottom.
+5. **Section details.** Each section opens with three boxes side by side: 🔴 Critical risks · ⚠️ Efficiency warnings · 🟢 Scale opportunities (one to three lines each, with ₹ numbers; "Kuch nahi mila" when empty). Then its table, the maths, and what was left alone and why.
+6. **Stock and organic**, and **What Advraja cannot see**.
+7. **Appendix:** the full lists behind the tables (all products, keywords, search terms), sorted by spend.
+
+**Layout rules.**
+- Nothing from a screen: no buttons, tabs, popups, "Download CSV", "Next page", "1 of 34" or page pickers. A list too long for its section shows its top rows there and the full list goes to the appendix, with a line saying so ("poori list: Appendix A").
+- No box, card or short table is split across two pages (keep it together, or start it on the next page). A long table that must break repeats its header row on the new page. No half-empty page except the last.
+- The ₹ sign needs a font that has it: register DejaVu Sans or Noto Sans (regular and bold) and use it for all text. The built-in PDF fonts (Helvetica, Times) print ₹ as a black box.
+- Indian number format (₹1,46,847), the same badge colours as the chat tables, ACoS and ROAS to one decimal or two, money rounded to the rupee in tables.
+- Footer on every page: "Advraja · [account] · Page X of Y". Text in the language of the user's latest typed message (`advraja-core` 6n).
+- For an agency or client copy (the user says "client"), keep the wording plain and non-technical as in `client-report`, but leave every number unchanged.
+- File name: `Advraja Audit - [account] - [YYYY-MM-DD].pdf`, using only letters, digits, spaces, `-` and `_`.
+
+**Check before sending.** Render every page to an image and look at it: no cut boxes, no black boxes in place of ₹, no text running out of its box or off the page, totals that match the report. Fix and render again before sending.
 
 ## After the report
 When the user picks actions (by button or by typing numbers), run the matching skill for exactly those items and no others, show the exact changes, and follow its approval steps.
