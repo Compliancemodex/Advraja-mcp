@@ -116,7 +116,7 @@ Hard rules:
 | `[SKU] - SP - Phrase/Broad` | MANUAL, PHRASE + BROAD | 20% | Reach and discovery |
 | `[SKU] - SP - ASIN` | MANUAL, product targets | 15% | Competitor pages (see `competitor-targeting`) |
 
-Naming: keep the user's existing naming style if their account has one (check `amazon_ads_db_list_campaigns`). Bidding strategy: dynamic down only (`LEGACY_FOR_SALES`). Placements: leave at 0% at launch unless the user asks.
+Naming: `advraja-core` 5a (the user's own name exactly as typed; otherwise `Advraja-[YYYY-MM-DD] | ...`, even when the account's other campaigns use another style). Bidding strategy: dynamic down only (`LEGACY_FOR_SALES`). Placements: leave at 0% at launch unless the user asks.
 
 ## Steps
 1. Check the product isn't already advertised: `amazon_ads_db_advertised_product_performance` with `asin`. Follow "Check every product first, and keep asking until each one is settled" above before building the plan.
