@@ -462,6 +462,18 @@ Every skill that reviews or changes ads (`full-audit`, `advraja-cut-waste`, `adv
 
 Order of a full flow from the menu: Main menu → Goal (ACoS or sales) → How → **Scope (this section)** → Target ACoS (only if needed) → result. Every click gets an answer in the same turn: the next popup of this order, or a visible result. Never end a turn silently after a click, and never ask a step that the user's own words already answered.
 
+## 6r. Speed rules (fewer clicks, fewer waits)
+
+A chat feels slow when it asks questions the user already answered, or reads data one call at a time. Follow these in every skill:
+
+1. **Start from the user's words.** When the first message already names a task ("keyword harvest karo", "naye keywords do", "audit karo"), go straight to that skill. Do not show the start menu first. Show the menu only for a greeting or a vague message.
+2. **Scope in the same message.** If the message names a campaign, product, ASIN or "poora account", skip the scope popups of 6p. If it names a product, find the campaign that already runs it and propose that one as the default in the plan, instead of asking which campaign.
+3. **Read in parallel.** Every report a task needs is requested in one step, in the same turn (for a keyword harvest, the three reports listed in the grow-sales skill; for an audit, the campaign, keyword and placement reports). Do not read one, wait, and read the next.
+4. **One plan, one approval.** Send the full plan as one message and then a single approval popup. Do not add a separate popup to pick rows or campaigns before it: the approval popup already has "Apply selected" for that. The only extra question allowed before the plan is one that the data cannot answer.
+5. **Default the obvious.** The campaign and ad group where a keyword belongs, the bid, the match type and the target ACoS come from the data and are shown in the plan as defaults. The user changes them by typing, not by answering a popup.
+6. **Never more than two popups before the first real result** (scope and target). Everything else is shown in the plan.
+7. **A typed answer ends the loop.** When the user types an instruction in a popup box, do it at once (6h step 3) and do not show the same popup again.
+
 ## 6q. Scaling ladder: how to grow a winner (in this order)
 
 When the goal is more sales from something that already works (a product, keyword or campaign at or under target ACoS with enough data), climb this ladder one step at a time, and only after the product's stock and posture allow it (`full-audit` Product Map; never for `hold`, `fix-listing`, `wind-down`, or 🔴 stock cover):
