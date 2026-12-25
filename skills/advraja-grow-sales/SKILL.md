@@ -1,6 +1,6 @@
 ---
 name: advraja-grow-sales
-description: Grow Amazon sales from keywords that already win, through Advraja. For every keyword harvest it reads three reports together (the account's own search terms, the SQP report and the Brand Analytics search terms), adds each winner as a keyword (or ASIN target) on the product that sells, sets a safe bid, and queues the list for approval. Use when the user wants to grow sales, scale, harvest keywords or search terms, find new or winning keywords, or says "keyword harvest karo", "sales badhani h", "naye keyword do", "jo bik raha h usko aur chalao".
+description: Grow Amazon sales from keywords that already win, through Advraja. For every keyword harvest it reads three reports together (the account's own search terms, the SQP report and the Brand Analytics search terms), adds each winner as a keyword (or ASIN target) on the product that sells, sets a safe bid, and queues the list for approval. When the reports give nothing, or the user wants more keywords, it researches new keywords itself, with match type and bid, and adds them after approval. Use when the user wants to grow sales, scale, harvest keywords or search terms, find new or winning keywords, or says "keyword harvest karo", "aur keywords do", "sales badhani h", "naye keyword do", "jo bik raha h usko aur chalao".
 ---
 
 # Grow sales by harvesting search terms
@@ -35,6 +35,20 @@ How to combine them:
 4. Drop duplicates: terms already a keyword on that product (same text and match type), terms that belong to another product, and generic one-word terms that do not describe the product.
 5. The SQP report only covers products that have it switched on, and its latest week is a few days old. Say the week and how many products are covered, in one line. The report's own "best ASIN" column is not reliable, so decide which product a term belongs to by reading the product title, not that column.
 6. Bids, caps, stock check and approval follow the same rules for every source.
+
+## More keywords: AI research (when the reports give nothing, or the user asks for more)
+
+Run this step when the three reports above give no usable row, or when the user says "more keywords", "aur keywords" or asks for new ideas. It needs no impressions and no history: the keywords come from Claude's own research on the product, marked 🅐 (AI test).
+
+1. **Research the product.** Read the product title and type from the stock or product data. Then think like a shopper and list candidates: Hindi and Hinglish spellings, synonyms, the product's use (home, office, gifting, protection, wealth), who it is for, size or material words, and close variants of the names that already sell. Use web search for related terms only when it helps, and never rely on it. Also read Amazon's own suggestions for the product with the keyword recommendations tool, and keep the ones that fit.
+2. **Cut hard.** Keep only terms that describe this exact product. Drop generic single words, other products' terms, competitor brand names (unless the user asks for them) and the user's own brand terms. At most 15 new keywords in one round.
+3. **Prove what can be proven.** Check each candidate against the SQP and Brand Analytics results already read. A term that shows search volume is marked with its volume. A term with no data stays 🅐 and is called "test".
+4. **Match type.** Phrase by default. Exact only when the term is the product's own name or a close variant of it. Broad only when the user asks for it.
+5. **Bid.** The lower of Amazon's start bid and the break-even CPC, as in Steps. A 🅐 row with no volume proof starts at 80% of that, never below the marketplace minimum. If the break-even CPC is below Amazon's start bid, mark the row 🟡 capped and say it will get fewer impressions.
+6. **Where it goes.** On the product's own ad group in a manual campaign, inside the scope the user chose. If the product has no manual ad group, propose creating one, as in Step 3 below.
+7. **Show the plan, then ask.** One table: keyword, match type, bid, product, ad group, source (🅐, or 🅐 with volume), and the reason in a few words. Then the normal approval popup. Add the keywords only after the user's yes, and show the result card as its own message afterwards.
+8. **Follow up.** Every 🅐 row gets a review date 7 days later. Keep a row that gets orders at an ACoS under target, and move it to exact later. Pause a row with 15 or more clicks and no order. Say so in the change log line.
+9. The new keywords share the campaign's existing budget. Say that in one line, with the daily budget, before asking.
 
 ## Steps
 
@@ -76,6 +90,8 @@ End with the approval popup (`advraja-core` 6b). Question: "N naye keywords read
 ## Never
 - Harvest terms with `harvest_ok=false`, or with one lucky order.
 - Harvest from only one report when the user asked for a keyword harvest.
+- Add AI-researched keywords without showing the plan and getting a yes first.
+- Add more than 15 AI-researched keywords in one round, or give them exact match and a high bid without proof.
 - Add a term only because it is popular in the marketplace, with no tie to a product that sells.
 - Put a keyword on a product other than the one that sold.
 - Set a bid above break-even CPC.
