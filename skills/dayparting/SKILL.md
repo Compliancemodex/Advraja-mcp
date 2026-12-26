@@ -84,7 +84,7 @@ Tell the user in plain words which campaigns go back to which values, and get a 
 1. `amazon_dayparting_list` with `status=all` (both accounts unless the user named one). For each schedule show: name, account, type (budget / bid / on-off), status, campaigns by name, number of rules (`logical_rule_count`), and whether it is changing Amazon right now (`is_applied`, snapshot counts).
 2. `amazon_dayparting_logs` (all, or per `day_parting_id`). No rows means no schedule has ever applied or reverted anything: say that plainly ("kabhi chala hi nahi, Amazon par koi asar nahi"). `amazon_dayparting_log_details` needs an `execution_log_id` or a `day_parting_id`; never call it without one.
 3. Flag **empty schedules**: a draft or active schedule with 0 rules, or with no campaigns, does nothing even if activated. Show them as "khaali" and offer, with a popup: 🗑️ Remove the empty ones (they are not applied, so nothing on Amazon changes; still a yes first, since delete cannot be undone) · ➕ Build a real schedule · 🚪 Exit.
-4. An account with no schedule gets one line ("SVORRA mein koi schedule nahi").
+4. An account with no schedule gets one line ("Account B mein koi schedule nahi").
 
 ## Checking what it did
 

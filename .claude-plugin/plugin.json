@@ -1,7 +1,7 @@
 {
   "name": "advraja",
   "description": "Amazon Ads skills and connector for Claude. Reads your Sponsored Products reports and can change live ads (new campaigns, budgets, bids, keywords, pauses) after your yes to each list. These changes can increase your ad spend; the most each change can add is shown first. Optional auto-apply rules are off by default and can only reduce spend.",
-  "version": "1.2.46",
+  "version": "1.2.47",
   "author": {
     "name": "Advraja"
   },
